@@ -1,0 +1,10 @@
+crop,buy_at,buy_price,sell_at,forecast_price,distance_km,net_profit_per_qtl,recommended
+Onion,Amritsar,1378.5,Delhi,1530.2,450,-21.7,True
+Onion,Amritsar,1378.5,Chandigarh,1396.4,230,-85.1,False
+Onion,Amritsar,1378.5,Jaipur,1446.7,640,-150.2,False
+Potato,Amritsar,1079.1,Chandigarh,1129.9,230,-28.3,True
+Potato,Amritsar,1079.1,Delhi,1165.5,450,-53.6,False
+Potato,Amritsar,1079.1,Jaipur,1141.3,640,-125.0,False
+Tomato,Amritsar,1097.3,Chandigarh,1406.9,230,115.5,True
+Tomato,Amritsar,1097.3,Jaipur,1421.2,640,-8.2,False
+Tomato,Amritsar,1097.3,Delhi,1301.4,450,-68.5,False

@@ -1,0 +1,64 @@
+key,model,stage,RMSE,MAE,R2,best_params,fit_sec
+Tomato-Delhi,Naive (today=future),baseline,145.5616234464116,113.95831860871859,0.9296164452931431,-,0.0
+Tomato-Delhi,Ridge,default,114.97141479184751,92.14233307487831,0.956090633937954,default,0.05
+Tomato-Delhi,Ridge,tuned,115.75944161631914,92.949439126567,0.9554866518001464,{'ridge__alpha': 100},19.96
+Tomato-Delhi,RandomForest,default,134.40602811390988,110.49890599247917,0.9399912044112264,default,0.56
+Tomato-Delhi,RandomForest,tuned,131.00941277165677,106.60368003791616,0.942985881276897,"{'max_depth': 6, 'min_samples_leaf': 5, 'n_estimators': 200}",25.54
+Tomato-Delhi,GradientBoosting,default,132.1305733670069,105.71239660527159,0.9420058677081309,default,1.12
+Tomato-Delhi,GradientBoosting,tuned,131.5660554757445,105.60855325765533,0.9425003602024794,"{'learning_rate': 0.1, 'max_depth': 2, 'n_estimators': 100}",9.99
+Tomato-Chandigarh,Naive (today=future),baseline,148.68921788189664,120.48248776552407,0.9049370635532689,-,0.0
+Tomato-Chandigarh,Ridge,default,117.2576169438908,92.78275381270929,0.9408800036517184,default,0.03
+Tomato-Chandigarh,Ridge,tuned,116.51534743973714,91.7550084477822,0.9416261227785921,{'ridge__alpha': 100},0.37
+Tomato-Chandigarh,RandomForest,default,127.54377301568783,101.86797049722861,0.930052726340689,default,0.4
+Tomato-Chandigarh,RandomForest,tuned,126.23240893512221,100.00834517388635,0.9314836827828287,"{'max_depth': 6, 'min_samples_leaf': 1, 'n_estimators': 100}",42.04
+Tomato-Chandigarh,GradientBoosting,default,128.28977226007467,102.16892782607931,0.9292320949074698,default,1.16
+Tomato-Chandigarh,GradientBoosting,tuned,123.26385559214486,97.669928859582,0.9346683288736771,"{'learning_rate': 0.03, 'max_depth': 2, 'n_estimators': 200}",14.36
+Tomato-Jaipur,Naive (today=future),baseline,137.79300505551026,111.29600337994346,0.9300625479445978,-,0.0
+Tomato-Jaipur,Ridge,default,109.88701302853002,87.08755079888722,0.9555216979294012,default,0.09
+Tomato-Jaipur,Ridge,tuned,109.39891711547514,86.619161240749,0.9559159476566889,{'ridge__alpha': 10},0.54
+Tomato-Jaipur,RandomForest,default,134.6959771932524,107.51178470817696,0.9331710382865743,default,0.59
+Tomato-Jaipur,RandomForest,tuned,131.77990014840813,104.39918880896278,0.936033319881564,"{'max_depth': 12, 'min_samples_leaf': 5, 'n_estimators': 100}",34.37
+Tomato-Jaipur,GradientBoosting,default,120.91481296240892,93.83387988299994,0.9461464322872437,default,1.03
+Tomato-Jaipur,GradientBoosting,tuned,119.90488576664474,94.66902854144338,0.9470422869099565,"{'learning_rate': 0.03, 'max_depth': 3, 'n_estimators': 200}",17.88
+Onion-Delhi,Naive (today=future),baseline,97.72006098755719,79.67053891943507,0.8426554544996531,-,0.0
+Onion-Delhi,Ridge,default,78.80125196049913,63.232427509866135,0.8976823708277679,default,0.04
+Onion-Delhi,Ridge,tuned,77.40015740515398,62.13674618107078,0.9012884613718704,{'ridge__alpha': 10},0.54
+Onion-Delhi,RandomForest,default,99.56009152748031,79.60987384573211,0.8366741947937755,default,0.73
+Onion-Delhi,RandomForest,tuned,94.97487422797484,75.36417372383961,0.8513716392879475,"{'max_depth': 6, 'min_samples_leaf': 1, 'n_estimators': 100}",32.43
+Onion-Delhi,GradientBoosting,default,89.63697376445533,71.9128561921716,0.8676089564739453,default,1.0
+Onion-Delhi,GradientBoosting,tuned,86.86392395564872,69.58501324524255,0.8756736677256309,"{'learning_rate': 0.03, 'max_depth': 2, 'n_estimators': 200}",13.53
+Onion-Chandigarh,Naive (today=future),baseline,100.84226350784516,77.06726726318259,0.890950837146335,-,0.0
+Onion-Chandigarh,Ridge,default,84.40181286854596,66.57404711166033,0.9236092603222367,default,0.02
+Onion-Chandigarh,Ridge,tuned,84.30717350822762,66.6757209230278,0.9237804774383092,{'ridge__alpha': 10},0.52
+Onion-Chandigarh,RandomForest,default,91.83833940529205,71.21688663390192,0.9095548652737158,default,0.63
+Onion-Chandigarh,RandomForest,tuned,90.65493409179517,71.00666165677782,0.9118707532169196,"{'max_depth': None, 'min_samples_leaf': 5, 'n_estimators': 200}",36.75
+Onion-Chandigarh,GradientBoosting,default,89.44416971222289,69.42541826628361,0.914209096952823,default,1.14
+Onion-Chandigarh,GradientBoosting,tuned,89.44416971222289,69.42541826628361,0.914209096952823,"{'learning_rate': 0.1, 'max_depth': 3, 'n_estimators': 100}",12.78
+Onion-Jaipur,Naive (today=future),baseline,88.98300928039606,72.01979169404575,0.8978772502812468,-,0.0
+Onion-Jaipur,Ridge,default,72.95408129857485,59.17125853438769,0.9313552215331393,default,0.03
+Onion-Jaipur,Ridge,tuned,73.15827476223276,59.502127391005516,0.9309704197268867,{'ridge__alpha': 10},0.49
+Onion-Jaipur,RandomForest,default,82.5236366464086,65.87399295627048,0.9121655191888911,default,0.69
+Onion-Jaipur,RandomForest,tuned,77.36158027674617,62.208397987058746,0.9228103650060642,"{'max_depth': 6, 'min_samples_leaf': 5, 'n_estimators': 200}",38.36
+Onion-Jaipur,GradientBoosting,default,78.1418273189956,62.68215805473372,0.9212454874439887,default,1.1
+Onion-Jaipur,GradientBoosting,tuned,77.32031373597535,62.38738852646055,0.9228926926844015,"{'learning_rate': 0.03, 'max_depth': 3, 'n_estimators': 200}",13.46
+Potato-Delhi,Naive (today=future),baseline,63.819572486450554,51.24228658313849,0.8754041322769791,-,0.0
+Potato-Delhi,Ridge,default,52.546759517348846,41.838250162929036,0.9155328705047356,default,0.03
+Potato-Delhi,Ridge,tuned,51.949406498791774,41.35458144745435,0.9174424039823985,{'ridge__alpha': 10},0.5
+Potato-Delhi,RandomForest,default,62.113049959382316,49.732820969822754,0.8819783809990879,default,0.61
+Potato-Delhi,RandomForest,tuned,62.17676438266965,49.465373626080506,0.8817361280049313,"{'max_depth': None, 'min_samples_leaf': 1, 'n_estimators': 100}",34.62
+Potato-Delhi,GradientBoosting,default,61.36943455860282,47.95494204446535,0.8847873671147006,default,1.07
+Potato-Delhi,GradientBoosting,tuned,55.69253700090658,43.13760102719301,0.9051166823008961,"{'learning_rate': 0.03, 'max_depth': 2, 'n_estimators': 200}",12.98
+Potato-Chandigarh,Naive (today=future),baseline,57.78794362105192,47.30058198200227,0.9222433542707462,-,0.0
+Potato-Chandigarh,Ridge,default,51.46885543441523,41.17235544890332,0.9383189074248894,default,0.02
+Potato-Chandigarh,Ridge,tuned,51.70013051899777,41.37511539675603,0.937763334532731,{'ridge__alpha': 10},0.62
+Potato-Chandigarh,RandomForest,default,52.73646198666663,42.23939804122759,0.9352432540211814,default,0.57
+Potato-Chandigarh,RandomForest,tuned,52.46294199878342,42.64305690008338,0.9359132394919338,"{'max_depth': 6, 'min_samples_leaf': 1, 'n_estimators': 200}",37.59
+Potato-Chandigarh,GradientBoosting,default,51.36917707299807,41.000604087058484,0.9385575883355435,default,1.09
+Potato-Chandigarh,GradientBoosting,tuned,52.45321881296281,41.880240389652876,0.9359369922482169,"{'learning_rate': 0.03, 'max_depth': 3, 'n_estimators': 100}",13.76
+Potato-Jaipur,Naive (today=future),baseline,60.06790198915938,48.533615832995324,0.8953216698606665,-,0.0
+Potato-Jaipur,Ridge,default,50.84737124957604,40.38437031011353,0.9249917782283797,default,0.03
+Potato-Jaipur,Ridge,tuned,51.00178583313364,40.58086884978249,0.9245355127479744,{'ridge__alpha': 10},0.5
+Potato-Jaipur,RandomForest,default,54.96079910921811,42.97178523390022,0.9123649303356066,default,0.58
+Potato-Jaipur,RandomForest,tuned,53.329390756126415,42.065418893407546,0.9174902818466498,"{'max_depth': 6, 'min_samples_leaf': 5, 'n_estimators': 200}",35.08
+Potato-Jaipur,GradientBoosting,default,53.130048051362344,42.0873584997442,0.9181059637352662,default,1.1
+Potato-Jaipur,GradientBoosting,tuned,56.61697810714692,44.433975632090565,0.9070037941739877,"{'learning_rate': 0.03, 'max_depth': 2, 'n_estimators': 100}",12.74

@@ -1,0 +1,9 @@
+PROGRESS SUMMARY (for Thursday)
+Implemented : data pipeline, feature engineering, 3 ML models (Ridge, RandomForest, GradientBoosting),
+              GridSearchCV parameter optimization, arbitrage profit engine, backtest.
+Best model  : Ridge (tuned) RMSE=81.243, MAE=64.772, R2=0.932
+Naive base  : RMSE=100.141, MAE=80.175, R2=0.899
+Backtest    : AI strategy avg profit Rs 67.8/qtl vs always-Delhi Rs 39.9/qtl
+Pick accuracy (AI picks same mandi as oracle): 58.5%
+Formula     : Profit = (Sell - Buy) - Distance*0.25 - Storage*days - Sell*SpoilRate*days
+Total run time: 489 sec
