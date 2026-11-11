@@ -29,3 +29,5 @@ Browser mein kholo:
   `real_prices.csv` naam se rakho (columns: date,crop,mandi,price,rain,temp)
   aur main.py mein `USE_REAL_CSV = True` karo.
 - Madam ko saaf batana ki data synthetic hai jab tak real data na lagao.
+# AgriArbitrage-AI-Based-Crop-Price-Prediction
+machine-learning crop-price-prediction agriculture crop-arbitrage python random-forest gradient-boosting ridge-regression hyperparameter-tuning data-science scikit-learn farmer-profit-optimization
