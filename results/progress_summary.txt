@@ -1,9 +1,14 @@
-PROGRESS SUMMARY (for Thursday)
-Implemented : data pipeline, feature engineering, 3 ML models (Ridge, RandomForest, GradientBoosting),
-              GridSearchCV parameter optimization, arbitrage profit engine, backtest.
-Best model  : Ridge (tuned) RMSE=81.243, MAE=64.772, R2=0.932
-Naive base  : RMSE=100.141, MAE=80.175, R2=0.899
-Backtest    : AI strategy avg profit Rs 67.8/qtl vs always-Delhi Rs 39.9/qtl
-Pick accuracy (AI picks same mandi as oracle): 58.5%
-Formula     : Profit = (Sell - Buy) - Distance*0.25 - Storage*days - Sell*SpoilRate*days
-Total run time: 489 sec
+PROGRESS SUMMARY – AgriArbitrage AI
+======================================================
+Data source : synthetic
+Last updated: 2026-11-26 23:56
+Dataset     : 39,928 rows | 4 crops | 7 mandis
+Crops       : Onion, Potato, Tomato, Wheat
+Mandis      : Amritsar, Chandigarh, Delhi, Jaipur, Jalandhar, Ludhiana, Phagwara
+Modules     : Crop Price Prediction, Multi-Mandi Comparison, Best Mandi Recommendation, Best Time to Sell, Net Profit Calculation, Weather Integration
+Best model  : Ridge (tuned) RMSE=108.423, MAE=71.732, MAPE=3.44%, R2=0.861
+Naive base  : RMSE=117.867
+Backtest    : AI strategy avg profit Rs 162.0/qtl vs always-Delhi Rs 163.4/qtl
+Pick accuracy (AI picks same mandi as oracle): 76.7%
+Formula     : Profit = (Sell - Buy) - Distance*0.22 - MandiFee(2%) - Loading(15) - Shrinkage - Holding
+Total runtime: 883.8 sec

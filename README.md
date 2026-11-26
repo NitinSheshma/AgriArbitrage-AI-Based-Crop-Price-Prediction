@@ -78,55 +78,64 @@ Visualizes estimated profit opportunities after considering operational costs.
 ```text
 AgriArbitrage/
 │
-├── results/
-│   ├── arbitrage_backtest_daily.csv
-│   ├── arbitrage_recommendation_latest.csv
-│   ├── dataset_used.csv
-│   ├── model_results_all.csv
-│   ├── graph_actual_vs_predicted.png
-│   ├── graph_arbitrage_profit.png
-│   ├── graph_tuning_before_after.png
-│   ├── progress_summary.txt
-│   └── analysis CSV files
-│
-├── main.py
-├── dashboard.py
-├── README.md
+├── config.py                   # Crops, Punjab/sell mandis, OSRM/lookup distances, cost params
+├── data_loader.py              # data.gov.in Agmarknet API loader + synthetic fallback
+├── weather.py                  # Module 6: Weather Integration (Open-Meteo + importance)
+├── price_prediction.py         # Module 1: Crop Price Prediction (1, 3, 7 days ahead)
+├── mandi_comparison.py         # Module 2: Multi-Mandi Comparison
+├── mandi_recommendation.py     # Module 3: Best Mandi Recommendation & backtest
+├── best_time_to_sell.py        # Module 4: Best Time to Sell (days 1-7)
+├── profit_calculator.py        # Module 5: Net Profit Calculation (shared formula)
+├── main.py                     # End-to-end pipeline (--refresh flag supported)
+├── dashboard.py                # Local web dashboard + AgriBot API (localhost:8000)
+├── chat_engine.py              # Groq tool-calling assistant (AgriBot)
+├── data/
+│   ├── raw/                    # Raw Agmarknet JSON/CSV + weather/ cache
+│   └── processed/              # Cleaned growing daily price history
+├── results/                    # Output CSVs, graphs (.png), progress_summary.txt
+├── .env.example                # API key template (DATA_GOV_API_KEY, GROQ_API_KEY)
 ├── requirements.txt
-└── progress_summary.txt
+└── README.md
 ```
 
-## 💻 Installation and Execution
+## 💻 Setup & Installation
 
-### Step 1: Clone the Repository
-
-```bash
-git clone https://github.com/NitinSheshma/AgriArbitrage-AI-Based-Crop-Price-Prediction.git
-```
-
-### Step 2: Open the Project
-
-```bash
-cd AgriArbitrage-AI-Based-Crop-Price-Prediction
-```
-
-### Step 3: Install Dependencies
+### Step 1: Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Step 4: Run the Main Project
+### Step 2: Configure API Keys (`.env`)
 
-```bash
-python main.py
+Copy `.env.example` to `.env` and add your keys (never hardcode keys in source files):
+
+```env
+GROQ_API_KEY=your_groq_key_here
+DATA_GOV_API_KEY=your_data_gov_in_key_here
 ```
 
-### Step 5: Run the Dashboard
+- **Data.gov.in Agmarknet API Key**: Register for a free account at <https://data.gov.in>, open the *Current Daily Price of Various Commodities from Various Markets (Mandi)* API resource (`9ef84268-d588-465a-a308-a864a43d0070`), and generate an API key. If `DATA_GOV_API_KEY` is missing or the API is unavailable, the pipeline falls back safely and labels rows `data_source = "synthetic"`.
+- **Open-Meteo Weather**: Free historical and 7-day forecast weather data — no API key required.
+- **Groq API Key**: Optional for the AgriBot chat assistant (<https://console.groq.com>).
+
+### Step 3: Run the Pipeline
+
+```bash
+# Run using cached data (fast):
+python main.py
+
+# Fetch fresh real mandi & weather data from APIs:
+python main.py --refresh
+```
+
+### Step 4: Start the Dashboard
 
 ```bash
 python dashboard.py
 ```
+
+Open **http://localhost:8000** in your browser.
 
 ## 📈 Expected Outputs
 

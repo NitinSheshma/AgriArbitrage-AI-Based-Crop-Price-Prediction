@@ -1,8 +1,8 @@
-model,stage,RMSE,MAE,R2
-GradientBoosting,default,89.381,70.753,0.918
-GradientBoosting,tuned,88.125,69.866,0.921
-Naive (today=future),baseline,100.141,80.175,0.899
-RandomForest,default,93.375,74.614,0.91
-RandomForest,tuned,91.109,72.64,0.915
-Ridge,default,81.46,64.932,0.932
-Ridge,tuned,81.243,64.772,0.932
+model,stage,RMSE,MAE,R2,MAPE
+GradientBoosting,default,109.994,75.559,0.855,3.622
+GradientBoosting,tuned,110.228,75.833,0.855,3.635
+Naive,baseline,117.867,78.447,0.834,3.805
+RandomForest,default,116.499,80.604,0.836,3.853
+RandomForest,tuned,116.097,79.787,0.837,3.816
+Ridge,default,107.726,70.841,0.862,3.39
+Ridge,tuned,108.423,71.732,0.861,3.44
