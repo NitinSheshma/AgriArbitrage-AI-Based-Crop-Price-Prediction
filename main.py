@@ -42,17 +42,40 @@ def main() -> None:
         help="Fetch fresh data from data.gov.in Agmarknet API and Open-Meteo",
     )
     parser.add_argument(
+        "--refresh-live",
+        action="store_true",
+        help="Fetch real Agmarknet observations only, without synthetic fallback or model training",
+    )
+    parser.add_argument(
         "--skip-weather",
         action="store_true",
         help="Skip live Open-Meteo weather API fetches (uses cached/default values)",
     )
     args = parser.parse_args()
 
+    if args.refresh_live and (args.refresh or args.skip_weather):
+        parser.error("--refresh-live cannot be combined with --refresh or --skip-weather")
+
     t_start = time.time()
     print("=" * 66)
     print("  AgriArbitrage AI – Real Data & 6-Module Pipeline")
     print("=" * 66)
-    print(f"  Mode: {'REFRESH (API fetch enabled)' if args.refresh else 'CACHED'}")
+    mode = "LIVE-ONLY" if args.refresh_live else ("REFRESH (API fetch enabled)" if args.refresh else "CACHED")
+    print(f"  Mode: {mode}")
+
+    if args.refresh_live:
+        from data_loader import RAW_HISTORY_FILE, refresh_live_prices
+
+        live_df = refresh_live_prices()
+        latest_date = pd.to_datetime(live_df["date"]).max().date()
+        latest_rows = live_df[pd.to_datetime(live_df["date"]).dt.date == latest_date]
+        print(f"  Agmarknet observations saved: {len(live_df):,}")
+        print(f"  Latest reported date: {latest_date}")
+        print(f"  Crops: {live_df['crop'].nunique()} | Mandis: {live_df['mandi'].nunique()}")
+        print(f"  Latest-date observations: {len(latest_rows):,}")
+        print(f"  Raw live data: {RAW_HISTORY_FILE}")
+        print("  No synthetic fallback or forecasts were generated.")
+        return
 
     # ── STEP 0: Load Real / Fallback Data ─────────────────────────────────────
     print("\n[0] Loading mandi price data...")

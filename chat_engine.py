@@ -15,6 +15,7 @@ import csv
 import time
 from collections import defaultdict
 from pathlib import Path
+from statistics import median
 
 # ── Load .env from project directory ─────────────────────────────────────────
 BASE_DIR = Path(__file__).resolve().parent
@@ -28,6 +29,14 @@ except ImportError:
 
 # ── Config (change model here only) ─────────────────────────────────────────
 GROQ_MODEL        = "openai/gpt-oss-120b"   # current Groq model supporting function calling
+CHAT_LANGUAGES    = {
+    "en": "English",
+    "pa": "Punjabi",
+    "hi": "Hindi",
+    "mr": "Marathi",
+    "bn": "Bengali",
+    "ta": "Tamil",
+}
 MAX_TOOL_ROUNDS   = 5
 MAX_MSG_CHARS     = 500
 MAX_HISTORY_MSGS  = 10
@@ -57,6 +66,23 @@ def _read_csv(name: str) -> list[dict]:
         return []
     with path.open("r", encoding="utf-8", newline="") as f:
         return list(csv.DictReader(f))
+
+
+def _read_live_price_rows() -> list[dict]:
+    path = BASE_DIR / "data" / "raw" / "agmarknet_raw.csv"
+    if not path.exists():
+        return []
+    with path.open("r", encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def _load_groq_api_key() -> str:
+    try:
+        from dotenv import load_dotenv
+        load_dotenv(ENV_PATH, override=True)
+    except ImportError:
+        pass
+    return os.environ.get("GROQ_API_KEY", "").strip()
 
 
 # ── Crop / mandi constants synced with config.py & profit_calculator.py ─────
@@ -100,6 +126,71 @@ def tool_get_recommendations(crop: str, origin_mandi: str = "Amritsar") -> dict:
         return {"error": f"Unknown crop '{crop}'. Valid crops: {sorted(VALID_CROPS)}"}
     if origin_mandi not in VALID_MANDIS:
         return {"error": f"Unknown mandi '{origin_mandi}'. Valid mandis: {sorted(VALID_MANDIS)}"}
+
+    all_live_rows = _read_live_price_rows()
+    live_rows = [
+        row for row in all_live_rows
+        if row.get("crop", "").strip().title() == crop and row.get("date")
+    ]
+    if all_live_rows:
+        if not live_rows:
+            return {"error": f"No live Agmarknet prices are available for {crop}."}
+        origin_rows = [row for row in live_rows if row.get("mandi", "").strip() == origin_mandi]
+        if not origin_rows:
+            return {
+                "error": f"No live Agmarknet price is available for {crop} at {origin_mandi}; "
+                         "a real-price recommendation cannot be calculated."
+            }
+
+        latest_origin_date = max(row["date"] for row in origin_rows)
+        origin_prices = sorted(
+            float(row["price"]) for row in origin_rows if row["date"] == latest_origin_date
+        )
+        buy_price = median(origin_prices)
+        live_options = []
+        for sell_mandi in SELL_MANDIS:
+            if sell_mandi == origin_mandi:
+                continue
+            destination_rows = [
+                row for row in live_rows
+                if row.get("mandi", "").strip() == sell_mandi
+                and row.get("date") == latest_origin_date
+            ]
+            if not destination_rows:
+                continue
+
+            sell_prices = sorted(float(row["price"]) for row in destination_rows)
+            sell_price = median(sell_prices)
+            distance = DISTANCES_KM.get(origin_mandi, {}).get(sell_mandi)
+            if distance is None:
+                continue
+            days = transit_days_for_distance(distance) if transit_days_for_distance else 0
+            profit = tool_calculate_profit(
+                crop, buy_price, sell_price, distance_km=distance, days_held=days,
+                origin_mandi=origin_mandi, sell_mandi=sell_mandi,
+            )
+            if "error" in profit:
+                continue
+            live_options.append({
+                "sell_at": sell_mandi,
+                "data_date": latest_origin_date,
+                "buy_price_rs_qtl": buy_price,
+                "sell_price_rs_qtl": sell_price,
+                "distance_km": distance,
+                "days_held": days,
+                "net_profit_per_qtl": profit["net_profit_per_qtl"],
+                "price_source": "Agmarknet live observation",
+            })
+
+        live_options.sort(key=lambda option: option["net_profit_per_qtl"], reverse=True)
+        return {
+            "crop": crop,
+            "origin_mandi": origin_mandi,
+            "data_date": latest_origin_date,
+            "price_source": "Agmarknet live observations",
+            "options": live_options,
+            "note": "Only mandis with same-date real prices are compared; no synthetic forecast is used.",
+        }
 
     rows = _read_csv("arbitrage_recommendation_latest.csv")
     if not rows:
@@ -261,6 +352,29 @@ def tool_get_price_forecast(crop: str, mandi: str) -> dict:
     if mandi not in VALID_MANDIS:
         return {"error": f"Unknown mandi '{mandi}'. Valid mandis: {sorted(VALID_MANDIS)}"}
 
+    all_live_rows = _read_live_price_rows()
+    live_rows = [
+        row for row in all_live_rows
+        if row.get("crop", "").strip().title() == crop
+        and row.get("mandi", "").strip() == mandi
+        and row.get("date")
+    ]
+    if all_live_rows:
+        if not live_rows:
+            return {"error": f"No live Agmarknet price is available for {crop} in {mandi}."}
+        latest_date = max(row["date"] for row in live_rows)
+        prices = sorted(
+            float(row["price"]) for row in live_rows if row["date"] == latest_date
+        )
+        return {
+            "crop": crop,
+            "mandi": mandi,
+            "observed_price_rs_qtl": median(prices),
+            "data_date": latest_date,
+            "price_source": "Agmarknet live observation",
+            "note": "This is an observed market price, not a forecast. Available real history is too short for a reliable ML forecast.",
+        }
+
     comp_rows = _read_csv("table_multi_mandi_comparison.csv")
     comp_match = next((r for r in comp_rows
                        if r.get("crop", "").strip() == crop
@@ -307,6 +421,17 @@ def tool_get_model_info() -> dict:
     Return best model name, RMSE, R², and pick accuracy from
     table_model_comparison.csv and table_arbitrage_backtest.csv.
     """
+    live_rows = _read_live_price_rows()
+    if live_rows:
+        dates = {row.get("date") for row in live_rows if row.get("date")}
+        return {
+            "status": "unavailable",
+            "reason": (
+                f"Only {len(dates)} dates of live Agmarknet data are available. "
+                "There is not enough real history to report model accuracy."
+            ),
+        }
+
     comp_rows = _read_csv("table_model_comparison.csv")
     bt_rows   = _read_csv("table_arbitrage_backtest.csv")
 
@@ -346,7 +471,8 @@ TOOL_DEFS = [
         "function": {
             "name": "get_recommendations",
             "description": (
-                "Get ranked sell-mandi options for a crop. Returns buy price, forecast price, "
+                "Get sell-mandi options based on same-date live Agmarknet prices when available; "
+                "otherwise returns historical model recommendations. "
                 "distance, days held, and net profit per quintal for every destination mandi. "
                 "Use this whenever a farmer asks where to sell, or to look up distance_km and days_held for a route."
             ),
@@ -396,8 +522,8 @@ TOOL_DEFS = [
         "function": {
             "name": "get_price_forecast",
             "description": (
-                "Get the ML-generated price forecast for a specific crop at a specific destination mandi. "
-                "Use this when a farmer asks what price they can expect at a particular mandi."
+                "Get the latest real Agmarknet observed price when available, otherwise a model forecast. "
+                "The tool clearly identifies whether the price is observed or forecast."
             ),
             "parameters": {
                 "type": "object",
@@ -435,13 +561,13 @@ TOOL_FN = {
 
 # ── System prompt ─────────────────────────────────────────────────────────────
 SYSTEM_PROMPT = """You are AgriBot, a friendly AI assistant for Indian farmers and agricultural traders.
-You help with crop price forecasting and mandi selling decisions.
+You help with crop prices and mandi selling decisions.
 
 STRICT RULES:
 1. Answer ONLY questions about crop prices, mandis, and selling decisions.
    For anything else, politely say you can only help with agri-mandi topics.
 2. NEVER invent or guess prices, profits, distances, or transit days. ALL numbers must come from tool results.
-   If a tool returns no data or an error, tell the farmer data is not available and suggest running main.py.
+   If a tool returns no data or an error, tell the farmer data is not available and suggest refreshing live data with `python main.py --refresh-live`.
 3. Always show net profit PER QUINTAL and also TOTAL profit for the farmer's quantity if mentioned.
 4. ROUTE, DISTANCE & DAYS LOOKUP RULE:
    When asked if it is profitable to sell at a specific mandi (or price) but the user does not provide distance or days held:
@@ -450,9 +576,11 @@ STRICT RULES:
    - Look up the route by calling get_recommendations(crop, origin_mandi). Find the destination mandi in the returned options, get its distance_km and days_held, and pass them to calculate_profit.
    - Alternatively, pass sell_mandi to calculate_profit directly.
    - ONLY ask the user for missing distance or days held if the route is NOT found in the recommendations data.
-5. Add exactly one short line at the end: "Note: This is a forecast estimate, not a guaranteed price."
+5. Clearly distinguish observed market prices from forecasts. Never describe an observed price as a forecast.
+   If real history is too short for a forecast, say that a reliable forecast is unavailable.
+   End with one short note that matches the data: live prices are observations, while forecasts are estimates.
 6. Keep answers short, simple, and farmer-friendly. Avoid jargon.
-7. If the farmer writes in Hindi or Punjabi, reply in the same language. Keep numbers in digits.
+7. Reply in the language of the farmer's latest message. Default to English for English messages; use Hindi or Punjabi only when the farmer does. Keep numbers in digits.
 8. When recommending a mandi, always state: sell price, distance, days, net profit/qtl.
 """
 
@@ -461,7 +589,12 @@ STRICT RULES:
 #  MAIN ENTRY POINT (Groq Tool-Use Loop)
 # ════════════════════════════════════════════════════════════════════════════════
 
-def run_chat(message: str, history: list[dict], client_ip: str = "unknown") -> dict:
+def run_chat(
+    message: str,
+    history: list[dict],
+    client_ip: str = "unknown",
+    language: str = "en",
+) -> dict:
     """
     Parameters
     ----------
@@ -493,11 +626,11 @@ def run_chat(message: str, history: list[dict], client_ip: str = "unknown") -> d
             safe_history.append({"role": role, "content": content})
 
     # ── Check API key ─────────────────────────────────────────────────────────
-    api_key = os.environ.get("GROQ_API_KEY", "").strip()
+    api_key = _load_groq_api_key()
     if not api_key:
         logging.error("GROQ_API_KEY is not set.")
         return {
-            "reply": "Chat assistant is not configured. Add GROQ_API_KEY to the .env file and restart the server.",
+            "reply": "Chat assistant is not configured. Add GROQ_API_KEY to the .env file.",
             "tools_used": [],
         }
 
@@ -514,14 +647,18 @@ def run_chat(message: str, history: list[dict], client_ip: str = "unknown") -> d
     try:
         client = groq.Groq(api_key=api_key)
     except Exception as e:
-        logging.error(f"Failed to initialize Groq client: {e}")
+        logging.error("Failed to initialize Groq client (%s).", type(e).__name__)
         return {
             "reply": "Sorry, there was an error initializing the AI service. Please check your configuration.",
             "tools_used": [],
         }
 
     # Build messages list with system prompt
-    messages = [{"role": "system", "content": SYSTEM_PROMPT}]
+    language_name = CHAT_LANGUAGES.get(language, "English") if isinstance(language, str) else "English"
+    messages = [{
+        "role": "system",
+        "content": f"{SYSTEM_PROMPT}\n\nReply in {language_name}.",
+    }]
     messages.extend(safe_history)
     messages.append({"role": "user", "content": message})
 
@@ -541,7 +678,7 @@ def run_chat(message: str, history: list[dict], client_ip: str = "unknown") -> d
         except groq.AuthenticationError:
             logging.error("GROQ_API_KEY is invalid or unauthorized.")
             return {
-                "reply": "Invalid GROQ_API_KEY. Please check your .env file and restart the server.",
+                "reply": "Invalid GROQ_API_KEY. Please check the value in your .env file.",
                 "tools_used": [],
             }
         except groq.RateLimitError:
@@ -551,7 +688,11 @@ def run_chat(message: str, history: list[dict], client_ip: str = "unknown") -> d
                 "tools_used": [],
             }
         except groq.APIError as e:
-            logging.error(f"Groq API error: {e}")
+            logging.error(
+                "Groq API error (status=%s, type=%s).",
+                getattr(e, "status_code", None),
+                type(e).__name__,
+            )
             if getattr(e, "status_code", None) == 429:
                 return {
                     "reply": "Too many requests, please wait a minute and try again.",
@@ -562,7 +703,7 @@ def run_chat(message: str, history: list[dict], client_ip: str = "unknown") -> d
                 "tools_used": [],
             }
         except Exception as e:
-            logging.error(f"Unexpected error calling Groq API: {e}")
+            logging.error("Unexpected error calling Groq API (%s).", type(e).__name__)
             return {
                 "reply": "Sorry, something went wrong while answering. Please try again.",
                 "tools_used": [],

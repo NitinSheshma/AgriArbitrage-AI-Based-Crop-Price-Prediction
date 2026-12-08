@@ -1,253 +1,253 @@
 key,horizon,model,best_params,RMSE,MAE,R2,MAPE,fit_sec
-Potato-Amritsar,1,Ridge,{'ridge__alpha': 0.1},49.434,31.95,0.962,2.38,9.7
-Potato-Amritsar,1,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",51.713,33.495,0.958,2.49,5.34
-Potato-Amritsar,1,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 4}",49.894,32.52,0.961,2.45,2.91
-Potato-Amritsar,3,Ridge,{'ridge__alpha': 10.0},69.282,46.41,0.923,3.44,0.13
-Potato-Amritsar,3,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 2}",74.609,51.125,0.911,3.82,4.82
-Potato-Amritsar,3,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",68.488,47.638,0.925,3.58,3.23
-Potato-Amritsar,7,Ridge,{'ridge__alpha': 100.0},84.035,60.395,0.885,4.4,0.19
-Potato-Amritsar,7,RandomForest,"{'max_depth': None, 'min_samples_leaf': 2}",99.716,75.701,0.837,5.76,4.91
-Potato-Amritsar,7,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",89.023,68.249,0.87,5.18,2.76
-Potato-Chandigarh,1,Ridge,{'ridge__alpha': 0.1},44.318,31.363,0.972,2.05,0.15
-Potato-Chandigarh,1,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",46.926,32.749,0.969,2.14,4.76
-Potato-Chandigarh,1,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",41.697,30.916,0.975,2.04,2.82
-Potato-Chandigarh,3,Ridge,{'ridge__alpha': 100.0},69.35,52.349,0.931,3.39,0.18
-Potato-Chandigarh,3,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 2}",67.504,48.022,0.935,3.15,5.18
-Potato-Chandigarh,3,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",65.338,46.625,0.939,3.05,3.08
-Potato-Chandigarh,7,Ridge,{'ridge__alpha': 100.0},80.013,63.075,0.907,3.97,0.22
-Potato-Chandigarh,7,RandomForest,"{'max_depth': None, 'min_samples_leaf': 2}",90.532,69.079,0.881,4.44,5.27
-Potato-Chandigarh,7,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",76.348,57.876,0.915,3.72,2.84
-Potato-Delhi,1,Ridge,{'ridge__alpha': 0.1},56.069,35.474,0.966,2.22,0.21
-Potato-Delhi,1,RandomForest,"{'max_depth': 12, 'min_samples_leaf': 5}",56.937,36.293,0.965,2.29,4.87
-Potato-Delhi,1,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 4}",56.537,37.776,0.966,2.38,3.1
-Potato-Delhi,3,Ridge,{'ridge__alpha': 10.0},80.269,54.953,0.93,3.43,0.16
-Potato-Delhi,3,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 2}",77.445,55.568,0.935,3.56,4.87
-Potato-Delhi,3,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",81.396,59.017,0.928,3.75,2.77
-Potato-Delhi,7,Ridge,{'ridge__alpha': 100.0},96.411,73.89,0.897,4.52,0.2
-Potato-Delhi,7,RandomForest,"{'max_depth': None, 'min_samples_leaf': 2}",105.025,78.261,0.877,4.92,6.23
-Potato-Delhi,7,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 4}",99.253,75.275,0.891,4.71,2.97
-Potato-Jaipur,1,Ridge,{'ridge__alpha': 1.0},43.9,31.297,0.977,2.01,0.16
-Potato-Jaipur,1,RandomForest,"{'max_depth': None, 'min_samples_leaf': 5}",46.339,34.468,0.975,2.2,5.0
-Potato-Jaipur,1,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",47.021,36.262,0.974,2.29,2.85
-Potato-Jaipur,3,Ridge,{'ridge__alpha': 10.0},63.432,45.598,0.952,2.89,0.1
-Potato-Jaipur,3,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",65.973,48.762,0.948,3.12,5.09
-Potato-Jaipur,3,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",68.673,51.421,0.944,3.23,3.01
-Potato-Jaipur,7,Ridge,{'ridge__alpha': 100.0},75.904,56.753,0.931,3.48,0.17
-Potato-Jaipur,7,RandomForest,"{'max_depth': 12, 'min_samples_leaf': 2}",79.296,60.436,0.924,3.77,5.25
-Potato-Jaipur,7,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",82.56,63.24,0.918,4.01,3.03
-Potato-Jalandhar,1,Ridge,{'ridge__alpha': 1.0},49.816,32.463,0.962,2.4,0.16
-Potato-Jalandhar,1,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",52.449,35.768,0.958,2.63,4.43
-Potato-Jalandhar,1,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",48.828,33.494,0.963,2.47,2.51
-Potato-Jalandhar,3,Ridge,{'ridge__alpha': 10.0},66.868,46.693,0.93,3.39,0.19
-Potato-Jalandhar,3,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",69.101,48.45,0.926,3.57,4.34
-Potato-Jalandhar,3,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",66.469,49.808,0.931,3.69,2.63
-Potato-Jalandhar,7,Ridge,{'ridge__alpha': 100.0},77.472,59.343,0.905,4.22,0.18
-Potato-Jalandhar,7,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",97.273,73.576,0.85,5.28,4.34
-Potato-Jalandhar,7,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",89.329,70.819,0.874,5.11,2.93
-Potato-Ludhiana,1,Ridge,{'ridge__alpha': 1.0},49.158,31.637,0.969,2.31,0.15
-Potato-Ludhiana,1,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",52.09,34.431,0.965,2.51,4.49
-Potato-Ludhiana,1,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",46.42,32.649,0.972,2.41,2.58
-Potato-Ludhiana,3,Ridge,{'ridge__alpha': 10.0},66.271,47.676,0.943,3.42,0.19
-Potato-Ludhiana,3,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",67.327,52.241,0.941,3.79,4.48
-Potato-Ludhiana,3,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",61.213,47.689,0.951,3.54,2.59
-Potato-Ludhiana,7,Ridge,{'ridge__alpha': 100.0},82.823,64.818,0.909,4.56,0.19
-Potato-Ludhiana,7,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",88.658,68.927,0.895,5.04,4.72
-Potato-Ludhiana,7,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",78.31,62.428,0.918,4.54,2.93
-Potato-Phagwara,1,Ridge,{'ridge__alpha': 0.1},42.498,30.906,0.975,2.12,0.2
-Potato-Phagwara,1,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 2}",43.187,30.624,0.974,2.11,4.44
-Potato-Phagwara,1,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",41.158,30.311,0.976,2.08,2.55
-Potato-Phagwara,3,Ridge,{'ridge__alpha': 10.0},63.317,47.331,0.942,3.25,0.19
-Potato-Phagwara,3,RandomForest,"{'max_depth': 12, 'min_samples_leaf': 5}",66.696,46.742,0.936,3.29,4.36
-Potato-Phagwara,3,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",62.048,46.459,0.945,3.24,2.55
-Potato-Phagwara,7,Ridge,{'ridge__alpha': 100.0},79.287,62.036,0.908,4.21,0.2
-Potato-Phagwara,7,RandomForest,"{'max_depth': 12, 'min_samples_leaf': 2}",84.929,67.739,0.894,4.77,4.55
-Potato-Phagwara,7,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",77.835,61.779,0.911,4.35,2.56
-Onion-Amritsar,1,Ridge,{'ridge__alpha': 1.0},165.713,59.157,0.865,3.09,0.21
-Onion-Amritsar,1,RandomForest,"{'max_depth': 12, 'min_samples_leaf': 2}",170.384,67.854,0.857,3.51,4.49
-Onion-Amritsar,1,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 4}",169.011,64.947,0.859,3.37,2.81
-Onion-Amritsar,3,Ridge,{'ridge__alpha': 1.0},176.864,73.57,0.845,3.87,0.14
-Onion-Amritsar,3,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 2}",179.161,82.892,0.841,4.37,4.44
-Onion-Amritsar,3,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 4}",178.65,80.517,0.842,4.2,2.72
-Onion-Amritsar,7,Ridge,{'ridge__alpha': 10.0},183.657,85.261,0.832,4.47,0.15
-Onion-Amritsar,7,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 2}",190.211,101.13,0.82,5.26,4.49
-Onion-Amritsar,7,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",189.995,99.865,0.82,5.18,2.56
-Onion-Chandigarh,1,Ridge,{'ridge__alpha': 0.1},74.717,53.584,0.974,2.7,0.16
-Onion-Chandigarh,1,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",81.87,60.17,0.968,3.0,4.49
-Onion-Chandigarh,1,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 4}",70.946,55.75,0.976,2.85,3.1
-Onion-Chandigarh,3,Ridge,{'ridge__alpha': 100.0},104.909,78.364,0.947,3.94,0.19
-Onion-Chandigarh,3,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 2}",84.945,67.038,0.965,3.5,4.51
-Onion-Chandigarh,3,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",90.813,70.623,0.961,3.68,2.57
-Onion-Chandigarh,7,Ridge,{'ridge__alpha': 100.0},121.008,94.612,0.929,4.76,0.2
-Onion-Chandigarh,7,RandomForest,"{'max_depth': 12, 'min_samples_leaf': 5}",119.498,96.189,0.931,4.94,4.49
-Onion-Chandigarh,7,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",106.33,84.148,0.945,4.34,2.59
-Onion-Delhi,1,Ridge,{'ridge__alpha': 0.1},136.696,59.561,0.915,2.62,0.21
-Onion-Delhi,1,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",138.391,67.49,0.912,2.93,4.41
-Onion-Delhi,1,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",133.207,61.298,0.919,2.69,2.55
-Onion-Delhi,3,Ridge,{'ridge__alpha': 10.0},156.19,81.415,0.887,3.56,0.18
-Onion-Delhi,3,RandomForest,"{'max_depth': 12, 'min_samples_leaf': 5}",158.887,91.896,0.883,3.97,4.5
-Onion-Delhi,3,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",150.053,82.563,0.896,3.59,2.56
-Onion-Delhi,7,Ridge,{'ridge__alpha': 100.0},162.751,97.264,0.876,4.29,0.2
-Onion-Delhi,7,RandomForest,"{'max_depth': None, 'min_samples_leaf': 5}",173.542,110.756,0.859,4.98,4.9
-Onion-Delhi,7,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",163.654,100.402,0.874,4.47,2.96
-Onion-Jaipur,1,Ridge,{'ridge__alpha': 0.1},131.694,58.509,0.924,2.74,0.16
-Onion-Jaipur,1,RandomForest,"{'max_depth': None, 'min_samples_leaf': 5}",131.031,60.386,0.925,2.83,4.73
-Onion-Jaipur,1,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",129.32,57.602,0.927,2.71,2.84
-Onion-Jaipur,3,Ridge,{'ridge__alpha': 10.0},148.111,77.266,0.903,3.71,0.19
-Onion-Jaipur,3,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 2}",143.836,79.395,0.908,3.81,4.66
-Onion-Jaipur,3,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",145.629,76.704,0.906,3.7,2.82
-Onion-Jaipur,7,Ridge,{'ridge__alpha': 100.0},157.236,90.602,0.889,4.37,0.19
-Onion-Jaipur,7,RandomForest,"{'max_depth': None, 'min_samples_leaf': 2}",153.483,92.555,0.894,4.49,4.88
-Onion-Jaipur,7,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 4}",150.241,89.847,0.899,4.33,2.89
-Onion-Jalandhar,1,Ridge,{'ridge__alpha': 0.1},162.91,59.328,0.873,2.99,0.23
-Onion-Jalandhar,1,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",165.141,64.664,0.869,3.25,4.76
-Onion-Jalandhar,1,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",163.131,64.113,0.872,3.24,2.7
-Onion-Jalandhar,3,Ridge,{'ridge__alpha': 100.0},176.87,77.599,0.849,3.94,0.08
-Onion-Jalandhar,3,RandomForest,"{'max_depth': 12, 'min_samples_leaf': 5}",176.278,82.643,0.85,4.13,4.74
-Onion-Jalandhar,3,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",172.711,77.406,0.856,3.86,2.73
-Onion-Jalandhar,7,Ridge,{'ridge__alpha': 100.0},184.037,86.357,0.835,4.44,0.19
-Onion-Jalandhar,7,RandomForest,"{'max_depth': 12, 'min_samples_leaf': 2}",183.776,91.958,0.836,4.71,5.74
-Onion-Jalandhar,7,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",181.073,90.792,0.84,4.49,3.08
-Onion-Ludhiana,1,Ridge,{'ridge__alpha': 0.1},163.813,61.427,0.882,3.08,0.21
-Onion-Ludhiana,1,RandomForest,"{'max_depth': 12, 'min_samples_leaf': 5}",164.423,64.925,0.881,3.23,4.87
-Onion-Ludhiana,1,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",164.37,65.145,0.881,3.27,3.13
-Onion-Ludhiana,3,Ridge,{'ridge__alpha': 10.0},182.515,80.57,0.853,4.12,0.19
-Onion-Ludhiana,3,RandomForest,"{'max_depth': 12, 'min_samples_leaf': 2}",183.347,87.282,0.851,4.44,4.94
-Onion-Ludhiana,3,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",182.683,86.236,0.852,4.39,2.77
-Onion-Ludhiana,7,Ridge,{'ridge__alpha': 100.0},191.527,99.402,0.837,5.2,0.09
-Onion-Ludhiana,7,RandomForest,"{'max_depth': 12, 'min_samples_leaf': 2}",191.682,103.434,0.837,5.21,5.13
-Onion-Ludhiana,7,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",185.85,96.298,0.846,4.92,2.68
-Onion-Phagwara,1,Ridge,{'ridge__alpha': 0.1},65.852,49.256,0.977,2.61,0.22
-Onion-Phagwara,1,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",73.644,56.874,0.972,2.92,4.74
-Onion-Phagwara,1,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",69.777,55.714,0.975,2.89,2.71
-Onion-Phagwara,3,Ridge,{'ridge__alpha': 0.1},95.396,70.407,0.952,3.67,0.09
-Onion-Phagwara,3,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",94.444,72.557,0.953,3.74,4.85
-Onion-Phagwara,3,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",92.294,72.429,0.955,3.77,2.82
-Onion-Phagwara,7,Ridge,{'ridge__alpha': 10.0},112.681,87.782,0.932,4.58,0.19
-Onion-Phagwara,7,RandomForest,"{'max_depth': None, 'min_samples_leaf': 2}",119.827,96.613,0.924,5.03,4.97
-Onion-Phagwara,7,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",110.233,88.669,0.935,4.65,2.74
-Tomato-Amritsar,1,Ridge,{'ridge__alpha': 0.1},130.93,82.664,0.84,4.27,0.2
-Tomato-Amritsar,1,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",135.195,86.031,0.829,4.45,5.26
-Tomato-Amritsar,1,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",130.214,81.812,0.842,4.24,2.64
-Tomato-Amritsar,3,Ridge,{'ridge__alpha': 10.0},156.998,110.055,0.769,5.55,0.18
-Tomato-Amritsar,3,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",163.329,116.74,0.75,5.82,4.4
-Tomato-Amritsar,3,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 4}",161.381,117.591,0.756,5.83,2.75
-Tomato-Amritsar,7,Ridge,{'ridge__alpha': 100.0},180.586,132.764,0.693,6.61,0.19
-Tomato-Amritsar,7,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",226.073,178.263,0.519,8.47,4.39
-Tomato-Amritsar,7,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",201.825,154.506,0.617,7.53,2.89
-Tomato-Chandigarh,1,Ridge,{'ridge__alpha': 0.1},104.889,79.568,0.916,3.33,0.12
-Tomato-Chandigarh,1,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",113.491,86.963,0.901,3.62,4.53
-Tomato-Chandigarh,1,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",105.927,84.876,0.914,3.54,2.57
-Tomato-Chandigarh,3,Ridge,{'ridge__alpha': 100.0},139.06,107.791,0.851,4.48,0.14
-Tomato-Chandigarh,3,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 2}",152.905,115.939,0.819,4.81,4.33
-Tomato-Chandigarh,3,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",140.441,108.847,0.848,4.53,2.58
-Tomato-Chandigarh,7,Ridge,{'ridge__alpha': 100.0},153.089,123.485,0.817,5.1,0.14
-Tomato-Chandigarh,7,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",198.053,163.055,0.695,6.76,4.39
-Tomato-Chandigarh,7,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",179.737,146.252,0.748,6.08,2.51
-Tomato-Delhi,1,Ridge,{'ridge__alpha': 1.0},103.278,78.846,0.907,3.1,0.16
-Tomato-Delhi,1,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",109.979,83.571,0.895,3.28,4.34
-Tomato-Delhi,1,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",106.789,84.302,0.901,3.31,2.62
-Tomato-Delhi,3,Ridge,{'ridge__alpha': 10.0},135.54,106.456,0.839,4.2,0.08
-Tomato-Delhi,3,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",151.095,119.132,0.8,4.68,4.37
-Tomato-Delhi,3,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",136.38,107.872,0.837,4.28,2.57
-Tomato-Delhi,7,Ridge,{'ridge__alpha': 100.0},154.311,124.782,0.79,4.93,0.09
-Tomato-Delhi,7,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",191.287,157.162,0.677,6.2,4.42
-Tomato-Delhi,7,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",168.722,136.449,0.749,5.4,2.61
-Tomato-Jaipur,1,Ridge,{'ridge__alpha': 0.1},115.194,82.408,0.905,3.41,0.15
-Tomato-Jaipur,1,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",123.089,88.1,0.892,3.63,4.44
-Tomato-Jaipur,1,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",120.679,86.702,0.896,3.57,2.53
-Tomato-Jaipur,3,Ridge,{'ridge__alpha': 1.0},143.572,103.889,0.852,4.25,0.14
-Tomato-Jaipur,3,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",161.373,118.66,0.813,4.82,4.55
-Tomato-Jaipur,3,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 4}",160.205,118.483,0.816,4.79,2.93
-Tomato-Jaipur,7,Ridge,{'ridge__alpha': 10.0},157.038,118.673,0.823,4.83,0.19
-Tomato-Jaipur,7,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",191.946,150.069,0.735,6.05,4.39
-Tomato-Jaipur,7,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",186.821,147.34,0.749,5.93,2.58
-Tomato-Jalandhar,1,Ridge,{'ridge__alpha': 1.0},100.617,76.035,0.883,3.38,0.24
-Tomato-Jalandhar,1,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",105.039,79.849,0.873,3.56,4.61
-Tomato-Jalandhar,1,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",104.203,79.755,0.875,3.54,2.56
-Tomato-Jalandhar,3,Ridge,{'ridge__alpha': 100.0},130.189,100.866,0.804,4.44,0.14
-Tomato-Jalandhar,3,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 2}",143.476,113.26,0.762,4.96,4.43
-Tomato-Jalandhar,3,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",140.928,112.57,0.77,4.96,2.58
-Tomato-Jalandhar,7,Ridge,{'ridge__alpha': 100.0},149.689,117.352,0.74,5.15,0.16
-Tomato-Jalandhar,7,RandomForest,"{'max_depth': None, 'min_samples_leaf': 2}",185.316,150.764,0.601,6.64,4.57
-Tomato-Jalandhar,7,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",174.359,139.875,0.647,6.16,2.51
-Tomato-Ludhiana,1,Ridge,{'ridge__alpha': 1.0},103.184,82.095,0.909,3.72,0.17
-Tomato-Ludhiana,1,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 2}",110.583,87.784,0.895,3.95,4.39
-Tomato-Ludhiana,1,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",115.583,92.514,0.886,4.19,2.55
-Tomato-Ludhiana,3,Ridge,{'ridge__alpha': 10.0},126.443,98.132,0.863,4.39,0.14
-Tomato-Ludhiana,3,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",155.776,125.106,0.792,5.54,4.37
-Tomato-Ludhiana,3,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",153.795,123.228,0.797,5.48,2.53
-Tomato-Ludhiana,7,Ridge,{'ridge__alpha': 100.0},146.967,116.734,0.814,5.22,0.14
-Tomato-Ludhiana,7,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",185.264,151.563,0.705,6.7,4.34
-Tomato-Ludhiana,7,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",177.846,144.54,0.728,6.44,2.57
-Tomato-Phagwara,1,Ridge,{'ridge__alpha': 10.0},101.786,78.838,0.914,3.61,0.17
-Tomato-Phagwara,1,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",106.283,82.669,0.906,3.81,4.58
-Tomato-Phagwara,1,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",102.914,80.013,0.912,3.66,2.57
-Tomato-Phagwara,3,Ridge,{'ridge__alpha': 100.0},131.297,102.939,0.856,4.72,0.14
-Tomato-Phagwara,3,RandomForest,"{'max_depth': None, 'min_samples_leaf': 2}",149.746,115.77,0.813,5.28,4.63
-Tomato-Phagwara,3,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",129.118,100.242,0.861,4.57,2.53
-Tomato-Phagwara,7,Ridge,{'ridge__alpha': 100.0},146.453,117.167,0.82,5.37,0.2
-Tomato-Phagwara,7,RandomForest,"{'max_depth': 12, 'min_samples_leaf': 5}",179.242,145.779,0.73,6.57,4.5
-Tomato-Phagwara,7,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",149.01,120.59,0.813,5.47,2.53
-Wheat-Amritsar,1,Ridge,{'ridge__alpha': 1.0},52.714,34.759,0.888,1.37,0.17
-Wheat-Amritsar,1,RandomForest,"{'max_depth': 12, 'min_samples_leaf': 2}",54.481,35.57,0.88,1.4,3.98
-Wheat-Amritsar,1,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",52.464,35.438,0.889,1.39,2.01
-Wheat-Amritsar,3,Ridge,{'ridge__alpha': 10.0},88.533,60.676,0.681,2.39,0.18
-Wheat-Amritsar,3,RandomForest,"{'max_depth': 12, 'min_samples_leaf': 2}",95.372,63.402,0.63,2.49,3.63
-Wheat-Amritsar,3,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",91.158,62.016,0.662,2.43,2.0
-Wheat-Amritsar,7,Ridge,{'ridge__alpha': 100.0},103.643,79.105,0.561,3.1,0.15
-Wheat-Amritsar,7,RandomForest,"{'max_depth': None, 'min_samples_leaf': 2}",115.462,84.466,0.455,3.36,3.77
-Wheat-Amritsar,7,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",102.748,75.764,0.569,2.98,1.98
-Wheat-Chandigarh,1,Ridge,{'ridge__alpha': 0.1},51.722,33.933,0.945,1.23,0.21
-Wheat-Chandigarh,1,RandomForest,"{'max_depth': 12, 'min_samples_leaf': 2}",55.167,36.045,0.937,1.31,4.38
-Wheat-Chandigarh,1,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",48.394,33.03,0.952,1.2,2.35
-Wheat-Chandigarh,3,Ridge,{'ridge__alpha': 10.0},87.201,57.247,0.843,2.09,0.18
-Wheat-Chandigarh,3,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",88.295,58.617,0.839,2.15,4.3
-Wheat-Chandigarh,3,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",75.84,54.002,0.881,1.96,2.57
-Wheat-Chandigarh,7,Ridge,{'ridge__alpha': 100.0},115.957,84.521,0.723,3.08,0.21
-Wheat-Chandigarh,7,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",111.369,86.779,0.744,3.18,5.12
-Wheat-Chandigarh,7,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",89.382,71.243,0.835,2.59,2.96
-Wheat-Delhi,1,Ridge,{'ridge__alpha': 0.1},54.453,32.284,0.935,1.11,0.22
-Wheat-Delhi,1,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",56.453,35.642,0.93,1.23,5.02
-Wheat-Delhi,1,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",51.045,34.872,0.943,1.2,2.7
-Wheat-Delhi,3,Ridge,{'ridge__alpha': 10.0},98.25,62.772,0.787,2.14,0.19
-Wheat-Delhi,3,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 2}",100.883,70.408,0.776,2.4,4.71
-Wheat-Delhi,3,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",96.811,72.227,0.794,2.46,2.81
-Wheat-Delhi,7,Ridge,{'ridge__alpha': 100.0},125.021,94.154,0.653,3.2,0.2
-Wheat-Delhi,7,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 2}",139.596,109.007,0.567,3.7,4.69
-Wheat-Delhi,7,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",137.582,111.034,0.58,3.74,2.79
-Wheat-Jaipur,1,Ridge,{'ridge__alpha': 0.1},57.496,36.142,0.933,1.28,0.13
-Wheat-Jaipur,1,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",60.213,41.006,0.927,1.45,4.54
-Wheat-Jaipur,1,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",54.342,37.266,0.94,1.31,2.78
-Wheat-Jaipur,3,Ridge,{'ridge__alpha': 10.0},92.773,62.832,0.825,2.21,0.19
-Wheat-Jaipur,3,RandomForest,"{'max_depth': 12, 'min_samples_leaf': 5}",101.009,71.805,0.793,2.54,4.6
-Wheat-Jaipur,3,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",91.911,64.983,0.829,2.31,2.57
-Wheat-Jaipur,7,Ridge,{'ridge__alpha': 100.0},117.701,88.83,0.718,3.12,0.19
-Wheat-Jaipur,7,RandomForest,"{'max_depth': None, 'min_samples_leaf': 5}",124.509,88.484,0.685,3.11,4.4
-Wheat-Jaipur,7,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",114.431,83.847,0.734,2.95,2.71
-Wheat-Jalandhar,1,Ridge,{'ridge__alpha': 1.0},52.272,36.665,0.926,1.41,0.22
-Wheat-Jalandhar,1,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",61.171,44.104,0.898,1.66,4.02
-Wheat-Jalandhar,1,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",55.28,40.724,0.917,1.54,2.28
-Wheat-Jalandhar,3,Ridge,{'ridge__alpha': 10.0},87.403,62.048,0.792,2.38,0.15
-Wheat-Jalandhar,3,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",98.332,71.464,0.737,2.69,4.33
-Wheat-Jalandhar,3,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",91.246,69.045,0.774,2.6,2.34
-Wheat-Jalandhar,7,Ridge,{'ridge__alpha': 100.0},119.276,94.885,0.615,3.63,0.15
-Wheat-Jalandhar,7,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",122.424,98.615,0.594,3.75,3.95
-Wheat-Jalandhar,7,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",123.032,102.102,0.59,3.9,2.25
-Wheat-Ludhiana,1,Ridge,{'ridge__alpha': 0.1},53.794,36.089,0.932,1.37,0.17
-Wheat-Ludhiana,1,RandomForest,"{'max_depth': None, 'min_samples_leaf': 2}",59.157,40.966,0.918,1.55,4.21
-Wheat-Ludhiana,1,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",53.399,37.846,0.933,1.43,2.25
-Wheat-Ludhiana,3,Ridge,{'ridge__alpha': 1.0},97.642,64.202,0.775,2.43,0.18
-Wheat-Ludhiana,3,RandomForest,"{'max_depth': None, 'min_samples_leaf': 5}",104.02,72.475,0.745,2.74,4.1
-Wheat-Ludhiana,3,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",95.433,69.433,0.785,2.61,2.39
-Wheat-Ludhiana,7,Ridge,{'ridge__alpha': 100.0},126.071,87.355,0.624,3.26,0.21
-Wheat-Ludhiana,7,RandomForest,"{'max_depth': 12, 'min_samples_leaf': 2}",118.087,87.861,0.67,3.27,4.08
-Wheat-Ludhiana,7,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 4}",117.198,88.548,0.675,3.3,2.36
-Wheat-Phagwara,1,Ridge,{'ridge__alpha': 0.1},55.697,37.772,0.896,1.47,0.22
-Wheat-Phagwara,1,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 2}",59.125,41.313,0.883,1.61,4.16
-Wheat-Phagwara,1,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",61.569,41.37,0.873,1.62,2.27
-Wheat-Phagwara,3,Ridge,{'ridge__alpha': 1.0},95.707,63.616,0.692,2.47,0.16
-Wheat-Phagwara,3,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 2}",104.897,72.821,0.63,2.82,4.15
-Wheat-Phagwara,3,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",95.684,66.334,0.692,2.57,2.32
-Wheat-Phagwara,7,Ridge,{'ridge__alpha': 10.0},118.061,86.345,0.529,3.35,0.2
-Wheat-Phagwara,7,RandomForest,"{'max_depth': 12, 'min_samples_leaf': 2}",122.097,93.912,0.496,3.64,4.24
-Wheat-Phagwara,7,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",115.51,87.149,0.549,3.38,2.25
+Potato-Amritsar,1,Ridge,{'ridge__alpha': 0.1},49.652,32.114,0.962,2.4,16.33
+Potato-Amritsar,1,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",51.586,33.184,0.959,2.45,8.23
+Potato-Amritsar,1,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 4}",50.619,32.658,0.961,2.49,3.06
+Potato-Amritsar,3,Ridge,{'ridge__alpha': 10.0},77.818,49.631,0.907,3.92,0.23
+Potato-Amritsar,3,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 2}",82.896,53.807,0.895,4.22,5.85
+Potato-Amritsar,3,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",76.678,50.285,0.91,4.02,3.39
+Potato-Amritsar,7,Ridge,{'ridge__alpha': 100.0},95.242,65.49,0.859,5.14,0.2
+Potato-Amritsar,7,RandomForest,"{'max_depth': None, 'min_samples_leaf': 2}",107.006,79.206,0.821,6.29,10.58
+Potato-Amritsar,7,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",95.427,70.31,0.858,5.6,3.06
+Potato-Chandigarh,1,Ridge,{'ridge__alpha': 0.1},45.415,32.925,0.969,2.19,0.19
+Potato-Chandigarh,1,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 2}",47.216,34.057,0.967,2.27,5.37
+Potato-Chandigarh,1,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",42.193,32.178,0.973,2.15,2.86
+Potato-Chandigarh,3,Ridge,{'ridge__alpha': 100.0},70.862,55.125,0.925,3.7,0.19
+Potato-Chandigarh,3,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 2}",63.18,48.349,0.94,3.23,5.16
+Potato-Chandigarh,3,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",61.896,48.456,0.943,3.28,2.85
+Potato-Chandigarh,7,Ridge,{'ridge__alpha': 100.0},84.326,66.542,0.893,4.41,0.29
+Potato-Chandigarh,7,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",93.902,69.565,0.867,4.61,7.32
+Potato-Chandigarh,7,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",94.504,69.042,0.865,4.66,3.09
+Potato-Delhi,1,Ridge,{'ridge__alpha': 0.1},57.559,36.557,0.962,2.25,0.24
+Potato-Delhi,1,RandomForest,"{'max_depth': 12, 'min_samples_leaf': 5}",58.27,36.914,0.961,2.3,4.99
+Potato-Delhi,1,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",61.031,39.865,0.957,2.47,2.91
+Potato-Delhi,3,Ridge,{'ridge__alpha': 10.0},95.61,59.584,0.894,3.65,0.09
+Potato-Delhi,3,RandomForest,"{'max_depth': None, 'min_samples_leaf': 2}",86.248,60.666,0.914,3.83,6.53
+Potato-Delhi,3,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",95.766,64.072,0.894,4.01,3.13
+Potato-Delhi,7,Ridge,{'ridge__alpha': 100.0},117.036,80.943,0.839,4.88,0.21
+Potato-Delhi,7,RandomForest,"{'max_depth': None, 'min_samples_leaf': 2}",130.108,87.378,0.801,5.42,5.43
+Potato-Delhi,7,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",129.271,83.677,0.803,5.17,3.58
+Potato-Jaipur,1,Ridge,{'ridge__alpha': 1.0},52.706,34.073,0.965,2.18,0.22
+Potato-Jaipur,1,RandomForest,"{'max_depth': None, 'min_samples_leaf': 5}",53.36,36.645,0.964,2.34,6.72
+Potato-Jaipur,1,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",54.913,38.835,0.962,2.45,3.46
+Potato-Jaipur,3,Ridge,{'ridge__alpha': 10.0},73.871,49.792,0.931,3.15,0.23
+Potato-Jaipur,3,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",76.44,52.76,0.926,3.37,7.36
+Potato-Jaipur,3,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 4}",76.021,52.432,0.927,3.32,4.45
+Potato-Jaipur,7,Ridge,{'ridge__alpha': 100.0},88.865,61.932,0.899,3.81,0.27
+Potato-Jaipur,7,RandomForest,"{'max_depth': None, 'min_samples_leaf': 2}",94.737,66.485,0.885,4.15,7.19
+Potato-Jaipur,7,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",95.886,68.355,0.882,4.31,3.43
+Potato-Jalandhar,1,Ridge,{'ridge__alpha': 1.0},60.629,35.768,0.952,3.2,0.23
+Potato-Jalandhar,1,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",61.936,39.528,0.95,3.55,7.69
+Potato-Jalandhar,1,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",62.067,38.088,0.95,3.58,3.13
+Potato-Jalandhar,3,Ridge,{'ridge__alpha': 10.0},99.129,54.713,0.871,5.45,0.17
+Potato-Jalandhar,3,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",98.382,56.16,0.873,5.55,5.14
+Potato-Jalandhar,3,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",95.753,57.769,0.88,5.66,3.29
+Potato-Jalandhar,7,Ridge,{'ridge__alpha': 100.0},116.112,70.12,0.822,6.85,0.2
+Potato-Jalandhar,7,RandomForest,"{'max_depth': 12, 'min_samples_leaf': 5}",125.677,85.2,0.791,7.81,5.71
+Potato-Jalandhar,7,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",117.266,80.206,0.818,7.44,3.18
+Potato-Ludhiana,1,Ridge,{'ridge__alpha': 1.0},51.109,32.841,0.968,2.49,0.23
+Potato-Ludhiana,1,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",52.693,35.008,0.966,2.6,7.17
+Potato-Ludhiana,1,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",48.799,33.801,0.971,2.61,3.44
+Potato-Ludhiana,3,Ridge,{'ridge__alpha': 10.0},78.506,51.912,0.923,4.04,0.21
+Potato-Ludhiana,3,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",77.778,55.936,0.925,4.35,5.4
+Potato-Ludhiana,3,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",74.654,52.26,0.931,4.19,3.22
+Potato-Ludhiana,7,Ridge,{'ridge__alpha': 100.0},98.691,71.373,0.877,5.51,0.19
+Potato-Ludhiana,7,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",95.653,73.051,0.885,5.65,6.3
+Potato-Ludhiana,7,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 4}",87.198,67.784,0.904,5.27,4.81
+Potato-Phagwara,1,Ridge,{'ridge__alpha': 0.1},41.687,29.851,0.973,2.09,0.26
+Potato-Phagwara,1,RandomForest,"{'max_depth': None, 'min_samples_leaf': 5}",43.115,32.13,0.971,2.26,5.44
+Potato-Phagwara,1,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",42.538,32.603,0.972,2.27,3.16
+Potato-Phagwara,3,Ridge,{'ridge__alpha': 10.0},66.87,50.244,0.93,3.51,0.2
+Potato-Phagwara,3,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",74.665,57.648,0.913,4.01,5.4
+Potato-Phagwara,3,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",67.134,53.044,0.929,3.67,3.16
+Potato-Phagwara,7,Ridge,{'ridge__alpha': 100.0},82.131,66.306,0.893,4.52,0.15
+Potato-Phagwara,7,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",108.176,86.302,0.814,5.95,6.5
+Potato-Phagwara,7,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",91.188,71.498,0.868,4.93,3.76
+Onion-Amritsar,1,Ridge,{'ridge__alpha': 1.0},193.886,70.809,0.855,3.36,0.23
+Onion-Amritsar,1,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 2}",253.216,89.302,0.753,3.99,5.44
+Onion-Amritsar,1,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 4}",272.489,90.013,0.714,3.97,3.26
+Onion-Amritsar,3,Ridge,{'ridge__alpha': 1.0},299.474,100.268,0.655,4.5,0.28
+Onion-Amritsar,3,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 2}",317.223,112.33,0.613,5.05,8.08
+Onion-Amritsar,3,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",331.956,113.224,0.576,4.99,5.43
+Onion-Amritsar,7,Ridge,{'ridge__alpha': 10.0},355.523,120.873,0.51,5.32,0.19
+Onion-Amritsar,7,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",361.301,135.938,0.494,6.05,7.88
+Onion-Amritsar,7,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",361.875,135.707,0.493,6.01,4.21
+Onion-Chandigarh,1,Ridge,{'ridge__alpha': 0.1},75.273,52.709,0.971,2.66,0.16
+Onion-Chandigarh,1,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",79.419,58.233,0.967,2.92,5.98
+Onion-Chandigarh,1,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",74.347,55.39,0.971,2.78,2.96
+Onion-Chandigarh,3,Ridge,{'ridge__alpha': 0.1},104.483,72.75,0.944,3.63,0.42
+Onion-Chandigarh,3,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",113.527,82.647,0.933,4.1,6.94
+Onion-Chandigarh,3,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",95.717,75.946,0.953,3.82,4.86
+Onion-Chandigarh,7,Ridge,{'ridge__alpha': 100.0},128.06,97.778,0.914,4.84,0.28
+Onion-Chandigarh,7,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",123.667,94.26,0.92,4.62,7.1
+Onion-Chandigarh,7,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",120.957,94.321,0.924,4.61,3.32
+Onion-Delhi,1,Ridge,{'ridge__alpha': 0.1},154.045,67.343,0.899,2.78,0.27
+Onion-Delhi,1,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 2}",195.515,83.446,0.838,3.31,6.39
+Onion-Delhi,1,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",199.757,77.993,0.831,3.08,3.58
+Onion-Delhi,3,Ridge,{'ridge__alpha': 10.0},248.488,102.725,0.738,4.07,0.24
+Onion-Delhi,3,RandomForest,"{'max_depth': 12, 'min_samples_leaf': 5}",256.738,115.359,0.72,4.55,6.45
+Onion-Delhi,3,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",261.503,107.856,0.71,4.22,3.57
+Onion-Delhi,7,Ridge,{'ridge__alpha': 100.0},284.063,123.482,0.653,4.91,0.19
+Onion-Delhi,7,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",295.967,138.312,0.623,5.59,5.82
+Onion-Delhi,7,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",287.939,127.819,0.643,5.13,4.53
+Onion-Jaipur,1,Ridge,{'ridge__alpha': 0.1},144.655,65.101,0.911,2.9,0.24
+Onion-Jaipur,1,RandomForest,"{'max_depth': 12, 'min_samples_leaf': 5}",154.814,69.943,0.898,3.08,5.67
+Onion-Jaipur,1,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",176.986,71.7,0.867,3.09,3.38
+Onion-Jaipur,3,Ridge,{'ridge__alpha': 10.0},220.086,96.849,0.792,4.25,0.24
+Onion-Jaipur,3,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 2}",226.41,101.255,0.78,4.42,6.46
+Onion-Jaipur,3,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 4}",231.847,98.293,0.769,4.23,4.83
+Onion-Jaipur,7,Ridge,{'ridge__alpha': 100.0},259.997,117.072,0.706,5.12,0.5
+Onion-Jaipur,7,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 2}",269.814,121.193,0.683,5.29,11.78
+Onion-Jaipur,7,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",265.802,118.855,0.693,5.24,8.59
+Onion-Jalandhar,1,Ridge,{'ridge__alpha': 0.1},182.894,67.717,0.868,3.15,0.32
+Onion-Jalandhar,1,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 2}",248.049,85.009,0.758,3.72,12.96
+Onion-Jalandhar,1,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",258.208,83.455,0.737,3.63,5.17
+Onion-Jalandhar,3,Ridge,{'ridge__alpha': 100.0},304.238,104.082,0.635,4.55,0.35
+Onion-Jalandhar,3,RandomForest,"{'max_depth': 12, 'min_samples_leaf': 5}",311.354,111.29,0.618,4.81,11.8
+Onion-Jalandhar,3,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",314.595,106.491,0.61,4.55,5.66
+Onion-Jalandhar,7,Ridge,{'ridge__alpha': 100.0},336.75,118.275,0.551,5.19,0.29
+Onion-Jalandhar,7,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 2}",340.979,122.958,0.539,5.31,10.25
+Onion-Jalandhar,7,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",334.958,123.836,0.556,5.32,3.46
+Onion-Ludhiana,1,Ridge,{'ridge__alpha': 0.1},191.735,72.957,0.869,3.32,0.19
+Onion-Ludhiana,1,RandomForest,"{'max_depth': 12, 'min_samples_leaf': 5}",262.346,90.799,0.755,3.85,5.26
+Onion-Ludhiana,1,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",278.521,93.56,0.724,3.95,6.37
+Onion-Ludhiana,3,Ridge,{'ridge__alpha': 10.0},308.39,110.56,0.659,4.8,0.23
+Onion-Ludhiana,3,RandomForest,"{'max_depth': None, 'min_samples_leaf': 2}",334.865,122.71,0.598,5.28,5.7
+Onion-Ludhiana,3,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",337.857,121.43,0.59,5.18,3.19
+Onion-Ludhiana,7,Ridge,{'ridge__alpha': 100.0},369.506,140.265,0.507,6.19,0.19
+Onion-Ludhiana,7,RandomForest,"{'max_depth': 12, 'min_samples_leaf': 2}",369.829,143.642,0.507,6.18,5.95
+Onion-Ludhiana,7,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",369.503,141.299,0.507,6.1,3.77
+Onion-Phagwara,1,Ridge,{'ridge__alpha': 0.1},66.608,47.475,0.972,2.53,0.23
+Onion-Phagwara,1,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",74.28,54.38,0.966,2.9,5.9
+Onion-Phagwara,1,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",64.284,48.634,0.974,2.62,3.13
+Onion-Phagwara,3,Ridge,{'ridge__alpha': 10.0},93.073,66.464,0.946,3.53,0.53
+Onion-Phagwara,3,RandomForest,"{'max_depth': 12, 'min_samples_leaf': 2}",91.693,70.631,0.948,3.86,8.53
+Onion-Phagwara,3,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",87.364,66.945,0.952,3.65,2.89
+Onion-Phagwara,7,Ridge,{'ridge__alpha': 100.0},105.757,82.706,0.93,4.41,0.19
+Onion-Phagwara,7,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",101.307,81.001,0.936,4.37,6.29
+Onion-Phagwara,7,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",97.841,76.495,0.94,4.13,3.71
+Tomato-Amritsar,1,Ridge,{'ridge__alpha': 0.1},137.227,86.149,0.864,4.87,0.23
+Tomato-Amritsar,1,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",147.047,92.26,0.844,5.44,5.69
+Tomato-Amritsar,1,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",160.289,92.44,0.814,5.89,3.15
+Tomato-Amritsar,3,Ridge,{'ridge__alpha': 10.0},201.03,123.467,0.708,7.66,0.21
+Tomato-Amritsar,3,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",218.203,132.254,0.656,8.3,6.48
+Tomato-Amritsar,3,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 4}",213.029,133.333,0.672,8.25,3.22
+Tomato-Amritsar,7,Ridge,{'ridge__alpha': 100.0},237.395,149.288,0.592,9.32,0.21
+Tomato-Amritsar,7,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 2}",270.352,192.965,0.47,11.03,5.12
+Tomato-Amritsar,7,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",257.113,169.791,0.521,10.28,3.62
+Tomato-Chandigarh,1,Ridge,{'ridge__alpha': 1.0},104.937,83.009,0.959,3.56,0.26
+Tomato-Chandigarh,1,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",113.182,90.25,0.952,3.89,5.49
+Tomato-Chandigarh,1,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",108.387,86.344,0.956,3.72,3.34
+Tomato-Chandigarh,3,Ridge,{'ridge__alpha': 10.0},134.806,105.737,0.932,4.53,0.21
+Tomato-Chandigarh,3,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",145.479,115.282,0.921,4.93,5.25
+Tomato-Chandigarh,3,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",137.152,108.361,0.929,4.65,5.05
+Tomato-Chandigarh,7,Ridge,{'ridge__alpha': 100.0},168.044,131.132,0.894,5.58,0.18
+Tomato-Chandigarh,7,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",183.639,145.511,0.873,6.18,5.38
+Tomato-Chandigarh,7,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",174.377,138.741,0.885,5.88,3.12
+Tomato-Delhi,1,Ridge,{'ridge__alpha': 1.0},102.665,78.068,0.905,3.06,0.26
+Tomato-Delhi,1,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",109.954,83.601,0.892,3.27,5.97
+Tomato-Delhi,1,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",106.66,83.971,0.898,3.28,3.44
+Tomato-Delhi,3,Ridge,{'ridge__alpha': 10.0},135.6,106.676,0.835,4.21,0.22
+Tomato-Delhi,3,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",151.115,119.32,0.795,4.68,5.34
+Tomato-Delhi,3,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",135.817,107.605,0.834,4.26,3.13
+Tomato-Delhi,7,Ridge,{'ridge__alpha': 100.0},153.774,124.345,0.787,4.9,0.18
+Tomato-Delhi,7,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 2}",191.398,156.921,0.67,6.17,6.94
+Tomato-Delhi,7,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",168.95,136.837,0.743,5.41,3.56
+Tomato-Jaipur,1,Ridge,{'ridge__alpha': 0.1},116.465,82.907,0.907,3.46,0.26
+Tomato-Jaipur,1,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",125.442,89.286,0.892,3.72,5.75
+Tomato-Jaipur,1,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",128.288,89.986,0.887,3.8,3.41
+Tomato-Jaipur,3,Ridge,{'ridge__alpha': 10.0},150.895,108.145,0.843,4.51,0.45
+Tomato-Jaipur,3,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",169.244,122.873,0.802,5.07,5.68
+Tomato-Jaipur,3,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 4}",167.866,122.486,0.805,5.08,3.56
+Tomato-Jaipur,7,Ridge,{'ridge__alpha': 10.0},169.309,125.594,0.8,5.26,0.2
+Tomato-Jaipur,7,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",197.965,153.344,0.727,6.29,5.65
+Tomato-Jaipur,7,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",192.612,148.574,0.742,6.14,3.12
+Tomato-Jalandhar,1,Ridge,{'ridge__alpha': 1.0},108.223,78.877,0.867,3.52,0.21
+Tomato-Jalandhar,1,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",115.094,82.623,0.849,3.7,5.91
+Tomato-Jalandhar,1,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",112.117,82.869,0.857,3.72,3.75
+Tomato-Jalandhar,3,Ridge,{'ridge__alpha': 100.0},136.302,105.067,0.787,4.67,0.18
+Tomato-Jalandhar,3,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 2}",151.663,118.156,0.737,5.22,7.53
+Tomato-Jalandhar,3,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",145.677,114.315,0.757,5.08,3.67
+Tomato-Jalandhar,7,Ridge,{'ridge__alpha': 100.0},155.729,122.448,0.721,5.44,0.19
+Tomato-Jalandhar,7,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",188.12,151.838,0.592,6.75,7.23
+Tomato-Jalandhar,7,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",181.054,144.351,0.622,6.43,3.19
+Tomato-Ludhiana,1,Ridge,{'ridge__alpha': 1.0},103.355,82.009,0.909,3.73,0.2
+Tomato-Ludhiana,1,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 2}",110.408,87.537,0.896,3.95,5.76
+Tomato-Ludhiana,1,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",113.807,90.86,0.89,4.12,3.22
+Tomato-Ludhiana,3,Ridge,{'ridge__alpha': 10.0},126.615,98.294,0.863,4.41,0.23
+Tomato-Ludhiana,3,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",155.579,124.73,0.793,5.52,5.43
+Tomato-Ludhiana,3,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",151.146,120.78,0.805,5.35,3.05
+Tomato-Ludhiana,7,Ridge,{'ridge__alpha': 100.0},147.196,116.785,0.814,5.24,0.25
+Tomato-Ludhiana,7,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",183.086,149.133,0.712,6.57,5.14
+Tomato-Ludhiana,7,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",175.505,142.475,0.735,6.33,3.01
+Tomato-Phagwara,1,Ridge,{'ridge__alpha': 10.0},102.665,79.355,0.955,3.62,0.14
+Tomato-Phagwara,1,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",107.704,83.99,0.95,3.82,5.16
+Tomato-Phagwara,1,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",105.616,81.952,0.952,3.72,4.13
+Tomato-Phagwara,3,Ridge,{'ridge__alpha': 10.0},132.266,100.601,0.925,4.66,0.33
+Tomato-Phagwara,3,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",142.505,109.205,0.913,5.0,6.09
+Tomato-Phagwara,3,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",132.909,103.743,0.924,4.82,3.59
+Tomato-Phagwara,7,Ridge,{'ridge__alpha': 100.0},163.099,130.903,0.885,5.97,0.2
+Tomato-Phagwara,7,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",158.849,120.813,0.891,5.51,5.11
+Tomato-Phagwara,7,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",157.183,125.692,0.893,5.73,2.92
+Wheat-Amritsar,1,Ridge,{'ridge__alpha': 0.1},45.387,28.376,0.967,1.09,0.19
+Wheat-Amritsar,1,RandomForest,"{'max_depth': None, 'min_samples_leaf': 5}",73.331,45.066,0.913,1.65,4.13
+Wheat-Amritsar,1,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",78.462,46.302,0.9,1.69,2.36
+Wheat-Amritsar,3,Ridge,{'ridge__alpha': 1.0},83.635,53.753,0.887,2.04,0.16
+Wheat-Amritsar,3,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",115.734,82.974,0.783,3.06,4.07
+Wheat-Amritsar,3,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 4}",115.378,83.183,0.784,3.07,2.45
+Wheat-Amritsar,7,Ridge,{'ridge__alpha': 10.0},121.59,86.061,0.76,3.22,0.14
+Wheat-Amritsar,7,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",158.798,116.734,0.591,4.28,4.11
+Wheat-Amritsar,7,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",140.967,102.421,0.677,3.76,2.55
+Wheat-Chandigarh,1,Ridge,{'ridge__alpha': 0.1},54.275,34.336,0.955,1.23,0.07
+Wheat-Chandigarh,1,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",67.329,48.148,0.93,1.68,4.74
+Wheat-Chandigarh,1,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",64.943,49.174,0.935,1.72,2.7
+Wheat-Chandigarh,3,Ridge,{'ridge__alpha': 10.0},89.329,62.244,0.877,2.23,0.09
+Wheat-Chandigarh,3,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",99.338,77.788,0.848,2.75,6.51
+Wheat-Chandigarh,3,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 4}",93.765,73.612,0.864,2.6,3.58
+Wheat-Chandigarh,7,Ridge,{'ridge__alpha': 100.0},109.181,87.175,0.814,3.09,0.2
+Wheat-Chandigarh,7,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 2}",137.028,112.35,0.707,3.95,6.1
+Wheat-Chandigarh,7,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",138.38,116.154,0.701,4.07,2.84
+Wheat-Delhi,1,Ridge,{'ridge__alpha': 0.1},49.267,29.03,0.95,1.0,0.09
+Wheat-Delhi,1,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",51.688,31.724,0.945,1.1,5.18
+Wheat-Delhi,1,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",54.262,36.803,0.939,1.26,2.8
+Wheat-Delhi,3,Ridge,{'ridge__alpha': 10.0},85.012,55.175,0.85,1.89,0.17
+Wheat-Delhi,3,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",92.427,61.868,0.823,2.11,5.05
+Wheat-Delhi,3,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",85.387,60.983,0.849,2.07,3.17
+Wheat-Delhi,7,Ridge,{'ridge__alpha': 100.0},98.064,78.256,0.799,2.64,0.23
+Wheat-Delhi,7,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 2}",120.465,88.905,0.697,3.01,5.22
+Wheat-Delhi,7,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",113.297,86.437,0.732,2.91,3.01
+Wheat-Jaipur,1,Ridge,{'ridge__alpha': 0.1},57.749,36.569,0.931,1.29,0.18
+Wheat-Jaipur,1,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 2}",58.495,39.984,0.929,1.41,4.96
+Wheat-Jaipur,1,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",54.959,38.278,0.937,1.35,2.67
+Wheat-Jaipur,3,Ridge,{'ridge__alpha': 10.0},98.529,64.976,0.796,2.28,0.19
+Wheat-Jaipur,3,RandomForest,"{'max_depth': 12, 'min_samples_leaf': 5}",107.222,73.864,0.759,2.6,7.43
+Wheat-Jaipur,3,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",97.086,68.428,0.802,2.42,2.95
+Wheat-Jaipur,7,Ridge,{'ridge__alpha': 100.0},127.81,93.371,0.654,3.27,0.22
+Wheat-Jaipur,7,RandomForest,"{'max_depth': 12, 'min_samples_leaf': 5}",136.783,93.765,0.604,3.29,6.53
+Wheat-Jaipur,7,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 4}",129.451,91.048,0.645,3.18,3.55
+Wheat-Jalandhar,1,Ridge,{'ridge__alpha': 0.1},46.575,29.537,0.969,1.12,0.21
+Wheat-Jalandhar,1,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",56.058,37.159,0.955,1.39,4.73
+Wheat-Jalandhar,1,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 4}",59.134,39.333,0.95,1.45,2.62
+Wheat-Jalandhar,3,Ridge,{'ridge__alpha': 0.1},79.675,53.77,0.91,2.04,0.15
+Wheat-Jalandhar,3,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 2}",78.717,54.646,0.912,2.04,4.52
+Wheat-Jalandhar,3,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",82.34,59.363,0.904,2.22,2.44
+Wheat-Jalandhar,7,Ridge,{'ridge__alpha': 10.0},102.755,77.08,0.85,2.88,0.19
+Wheat-Jalandhar,7,RandomForest,"{'max_depth': None, 'min_samples_leaf': 2}",101.062,75.784,0.855,2.8,4.57
+Wheat-Jalandhar,7,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",106.821,81.789,0.838,3.02,2.77
+Wheat-Ludhiana,1,Ridge,{'ridge__alpha': 0.1},53.884,37.12,0.93,1.39,0.22
+Wheat-Ludhiana,1,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 2}",62.576,44.738,0.905,1.66,4.45
+Wheat-Ludhiana,1,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 3}",61.423,44.063,0.908,1.63,2.63
+Wheat-Ludhiana,3,Ridge,{'ridge__alpha': 10.0},92.25,65.765,0.794,2.45,0.1
+Wheat-Ludhiana,3,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",113.411,87.359,0.688,3.25,9.33
+Wheat-Ludhiana,3,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",107.907,82.602,0.717,3.06,2.78
+Wheat-Ludhiana,7,Ridge,{'ridge__alpha': 10.0},113.18,89.211,0.689,3.3,0.09
+Wheat-Ludhiana,7,RandomForest,"{'max_depth': 12, 'min_samples_leaf': 5}",150.608,120.105,0.449,4.45,6.88
+Wheat-Ludhiana,7,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 4}",143.24,115.268,0.502,4.26,3.2
+Wheat-Phagwara,1,Ridge,{'ridge__alpha': 0.1},54.809,36.702,0.943,1.38,0.18
+Wheat-Phagwara,1,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",80.962,55.469,0.876,2.0,4.38
+Wheat-Phagwara,1,GradientBoosting,"{'learning_rate': 0.1, 'max_depth': 4}",77.65,54.865,0.886,1.99,2.7
+Wheat-Phagwara,3,Ridge,{'ridge__alpha': 10.0},94.864,69.921,0.83,2.62,0.15
+Wheat-Phagwara,3,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 5}",120.255,95.879,0.727,3.49,4.01
+Wheat-Phagwara,3,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",113.486,90.506,0.757,3.29,2.23
+Wheat-Phagwara,7,Ridge,{'ridge__alpha': 100.0},128.388,103.584,0.686,3.84,0.16
+Wheat-Phagwara,7,RandomForest,"{'max_depth': 6, 'min_samples_leaf': 2}",153.856,126.716,0.549,4.61,4.48
+Wheat-Phagwara,7,GradientBoosting,"{'learning_rate': 0.05, 'max_depth': 3}",136.664,112.868,0.645,4.12,2.5

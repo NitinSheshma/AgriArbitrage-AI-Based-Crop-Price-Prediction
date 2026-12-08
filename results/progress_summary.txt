@@ -1,14 +1,14 @@
 PROGRESS SUMMARY – AgriArbitrage AI
 ======================================================
 Data source : synthetic
-Last updated: 2026-11-26 23:56
-Dataset     : 39,928 rows | 4 crops | 7 mandis
+Last updated: 2026-12-04 00:51
+Dataset     : 40,097 rows | 4 crops | 7 mandis
 Crops       : Onion, Potato, Tomato, Wheat
 Mandis      : Amritsar, Chandigarh, Delhi, Jaipur, Jalandhar, Ludhiana, Phagwara
 Modules     : Crop Price Prediction, Multi-Mandi Comparison, Best Mandi Recommendation, Best Time to Sell, Net Profit Calculation, Weather Integration
-Best model  : Ridge (tuned) RMSE=108.423, MAE=71.732, MAPE=3.44%, R2=0.861
-Naive base  : RMSE=117.867
-Backtest    : AI strategy avg profit Rs 162.0/qtl vs always-Delhi Rs 163.4/qtl
-Pick accuracy (AI picks same mandi as oracle): 76.7%
+Best model  : Ridge (tuned) RMSE=128.626, MAE=77.107, MAPE=3.74%, R2=0.849
+Naive base  : RMSE=133.266
+Backtest    : AI strategy avg profit Rs 185.5/qtl vs always-Delhi Rs 168.0/qtl
+Pick accuracy (AI picks same mandi as oracle): 78.3%
 Formula     : Profit = (Sell - Buy) - Distance*0.22 - MandiFee(2%) - Loading(15) - Shrinkage - Holding
-Total runtime: 883.8 sec
+Total runtime: 1148.4 sec

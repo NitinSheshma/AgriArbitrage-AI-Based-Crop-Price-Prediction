@@ -92,7 +92,7 @@ def _fetch_agmarknet_state(crop: str, state: str, api_key: str, limit: int = 100
                     continue
                 break
             except Exception as e:
-                print(f"    API request error for {crop}/{state}: {e}")
+                print(f"    API request error for {crop}/{state} ({type(e).__name__})")
                 time.sleep(2)
 
         if not batch:
@@ -275,6 +275,20 @@ def fetch_real_data(api_key: str) -> pd.DataFrame:
     return pd.concat(cleaned_parts, ignore_index=True)
 
 
+def refresh_live_prices() -> pd.DataFrame:
+    """Fetch Agmarknet observations without adding synthetic fallback rows."""
+    api_key = _get_api_key()
+    if not api_key:
+        raise RuntimeError("DATA_GOV_API_KEY is not configured in .env.")
+
+    df = fetch_real_data(api_key)
+    if df.empty:
+        raise RuntimeError("Agmarknet returned no matching real market prices.")
+    if not RAW_HISTORY_FILE.exists():
+        raise RuntimeError("Agmarknet returned prices but the raw observation file was not saved.")
+    return pd.read_csv(RAW_HISTORY_FILE, parse_dates=["date"])
+
+
 def _festival_boost(dt: pd.Timestamp) -> float:
     for (m, d), boost in FESTIVAL_SPIKES.items():
         if dt.month == m and abs(dt.day - d) <= 3:
@@ -418,7 +432,7 @@ def get_price_data(refresh: bool = False) -> pd.DataFrame:
             else:
                 print("  ! Agmarknet returned 0 matching rows – using synthetic fallback")
         except Exception as e:
-            print(f"  ! Agmarknet fetch failed ({e}) – using synthetic fallback")
+            print(f"  ! Agmarknet fetch failed ({type(e).__name__}) – using synthetic fallback")
     else:
         print("  DATA_GOV_API_KEY not found in .env – falling back to synthetic data")
 
