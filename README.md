@@ -90,11 +90,15 @@ AgriArbitrage/
 ├── main.py                     # End-to-end pipeline (--refresh flag supported)
 ├── dashboard.py                # Local web dashboard + AgriBot API (localhost:8000)
 ├── chat_engine.py              # Groq tool-calling assistant (AgriBot)
+├── advisor_routes.py           # Mandi Advisor pages + API, served by dashboard.py
+├── arbitrage/                  # Mandi Advisor engine (forecasts, store/pool/sow planners) + static/ pages
+├── models/                     # Trained Mandi Advisor models (32 regions x 50 crops; not in git)
 ├── data/
+│   ├── arbitrage.db            # Mandi Advisor price/weather/distance database (simulated history)
 │   ├── raw/                    # Raw Agmarknet JSON/CSV + weather/ cache
 │   └── processed/              # Cleaned growing daily price history
 ├── results/                    # Output CSVs, graphs (.png), progress_summary.txt
-├── .env.example                # API/Firebase web config template (no secrets)
+├── .env.example                # API key template (no secrets)
 ├── requirements.txt
 └── README.md
 ```
@@ -114,11 +118,6 @@ Copy `.env.example` to `.env` and add your keys (never hardcode keys in source f
 ```env
 GROQ_API_KEY=your_groq_key_here
 DATA_GOV_API_KEY=your_data_gov_in_key_here
-FIREBASE_API_KEY=your_firebase_web_api_key
-FIREBASE_AUTH_DOMAIN=your-project.firebaseapp.com
-FIREBASE_PROJECT_ID=your-project-id
-FIREBASE_APP_ID=your-firebase-web-app-id
-GOOGLE_APPLICATION_CREDENTIALS=C:\path\outside\the\repository\firebase-admin.json
 ```
 
 - **Data.gov.in Agmarknet API Key**: Register for a free account at <https://data.gov.in>, open the *Current Daily Price of Various Commodities from Various Markets (Mandi)* API resource (`9ef84268-d588-465a-a308-a864a43d0070`), and generate an API key. If `DATA_GOV_API_KEY` is missing or the API is unavailable, the pipeline falls back safely and labels rows `data_source = "synthetic"`.
@@ -148,18 +147,29 @@ python dashboard.py
 
 Open **http://localhost:8000** in your browser.
 
-The Best Mandi Recommendation section includes a per-quintal and editable batch-profit summary, a recent-price/three-day forecast chart, destination comparisons, and an itemized cost breakdown. These estimates use the pipeline's existing route and cost calculations; forecast intervals and probability-of-best estimates are not currently generated.
+The Best Mandi Recommendation section includes a per-quintal and editable batch-profit summary, destination comparisons, and an itemized cost breakdown. These estimates use the pipeline's existing route and cost calculations; forecast intervals and probability-of-best estimates are not currently generated.
 
 When fetched Agmarknet observations are available, the dashboard shows the live observation table and charts, followed by saved model and analysis charts from the last pipeline run. These sections are kept separate so saved metrics are not mistaken for live results. Use **Refresh Agmarknet** to fetch new real observations from the dashboard, or run `python main.py --refresh-live`. The button is restricted to local requests and has a 60-second cooldown; the displayed observation date shows how recent the fetched data is.
 
-### Firebase sign-in
+### Access
 
-The dashboard requires authentication before serving its pages, data APIs, chat, refresh action, or result files. The login page supports Google, email/password sign-in and account creation, and phone-number verification by SMS. A successful Firebase sign-in is exchanged for a five-day, HttpOnly server session cookie. Signed-in users can keep a personal list of up to 20 crop/mandi pairs; these are stored locally in the ignored `data/user_watchlists.sqlite3` database and are isolated by Firebase user ID. The dashboard server listens on `127.0.0.1`; use HTTPS and a trusted reverse proxy before exposing it beyond the local computer.
+The dashboard has no sign-in page: it opens straight to the main view. Saved crop/mandi pairs (up to 20) are stored locally in the ignored `data/user_watchlists.sqlite3` database. The server listens only on `127.0.0.1`, so it is reachable from this computer only; add authentication and HTTPS before exposing it to anyone else.
 
-1. In Firebase Console, create a project and register a **Web app**. Copy its API key, auth domain, project ID, and app ID into `.env` using the variable names above.
-2. In **Authentication → Sign-in method**, enable Google, Email/Password, and Phone. Add `localhost` to **Authentication → Settings → Authorized domains**. Phone sign-in also requires Firebase's reCAPTCHA flow and may be subject to SMS quotas or billing.
-3. Configure server-side Firebase Admin credentials. Set `GOOGLE_APPLICATION_CREDENTIALS` to a service-account JSON file stored outside this repository, or configure Google Application Default Credentials. Do not commit the service-account file or its private key.
-4. Restart `python dashboard.py` and open <http://localhost:8000>. Firebase web settings alone are not sufficient: the server also needs Admin credentials to verify sign-ins and issue sessions.
+## 🧭 Mandi Advisor pages
+
+`python dashboard.py` also serves five farmer-facing pages, linked from the bar under the dashboard header.
+
+| Page | What it answers |
+|---|---|
+| `/sell` | Where and when to sell over the next 7 days, for the best net profit (4 languages, chatbot, voice) |
+| `/store` | Store or sell now, including selling in up to 3 parts |
+| `/pool` | Share a truck with nearby farmers: grouping, pickup route and a fair cost split |
+| `/map` | India market map and explorer: 32 regions, 130 hub mandis, 50 crops |
+| `/sow` | What to sow: expected profit per acre at harvest, with yield risk and MSP |
+
+Demo links: `/sell?crop=onion&location=Niphad&qty=10`, `/store?crop=onion&location=Niphad&qty=40`, `/pool?region=nashik&plan=1`, `/sow?location=Sikar&month=11&auto=1`, `/map?crop=onion`.
+
+These pages run on the `arbitrage/` package with its own database (`data/arbitrage.db`) and models (`models/`). Their price, arrival and weather history is **simulated**, separate from the Agmarknet data used by the dashboard. A missing model trains on first use (about 13 s). The ARIMA evaluation baseline (`python -m arbitrage.pipeline`) also needs `statsmodels`; the pages do not.
 
 ## 📈 Expected Outputs
 

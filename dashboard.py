@@ -8,7 +8,6 @@ Features:
 - Dark / light theme toggle
 - Interactive Chart.js charts
 - Crop & mandi filters
-- Auto-refresh every 60 seconds (chat panel is preserved)
 - More graphs (price trends, mandi comparison)
 - Responsive mobile layout
 - Profit calculator
@@ -25,13 +24,13 @@ import sys
 import threading
 import time
 from contextlib import closing
-from datetime import timedelta
-from http.cookies import CookieError, SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, parse_qs, urlparse
 
 from dotenv import load_dotenv
+
+import advisor_routes
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -44,82 +43,8 @@ DATA_DIR    = BASE_DIR / "data"
 RAW_DIR     = DATA_DIR / "raw"
 load_dotenv(BASE_DIR / ".env")
 
-_SESSION_COOKIE_NAME = "agri_session"
-_SESSION_DURATION = timedelta(days=5)
-_firebase_admin_lock = threading.Lock()
-
-
-def _firebase_admin_modules():
-    try:
-        import firebase_admin
-        from firebase_admin import auth, credentials
-        from google.auth.exceptions import DefaultCredentialsError
-    except ImportError as error:
-        raise RuntimeError(
-            "Firebase Admin is unavailable. Install project requirements and restart the dashboard."
-        ) from error
-
-    project_id = os.environ.get("FIREBASE_PROJECT_ID", "").strip()
-    if not project_id:
-        raise RuntimeError("Set FIREBASE_PROJECT_ID in the project .env file.")
-
-    with _firebase_admin_lock:
-        try:
-            app = firebase_admin.get_app()
-        except ValueError:
-            credential_path = os.environ.get("GOOGLE_APPLICATION_CREDENTIALS", "").strip()
-            if credential_path:
-                service_account = Path(credential_path).expanduser()
-                if not service_account.is_file():
-                    raise RuntimeError(
-                        "GOOGLE_APPLICATION_CREDENTIALS must point to an existing service-account JSON file."
-                    )
-                try:
-                    credential = credentials.Certificate(str(service_account))
-                except ValueError as error:
-                    raise RuntimeError(
-                        "GOOGLE_APPLICATION_CREDENTIALS is not a valid Firebase service-account file."
-                    ) from error
-            else:
-                try:
-                    credential = credentials.ApplicationDefault()
-                except DefaultCredentialsError as error:
-                    raise RuntimeError(
-                        "Set GOOGLE_APPLICATION_CREDENTIALS to a Firebase service-account JSON file "
-                        "or configure Google Application Default Credentials."
-                    ) from error
-            try:
-                app = firebase_admin.initialize_app(
-                    credential,
-                    {"projectId": project_id},
-                )
-            except DefaultCredentialsError as error:
-                raise RuntimeError(
-                    "Google Application Default Credentials could not be loaded."
-                ) from error
-            except ValueError as error:
-                raise RuntimeError(
-                    "Firebase Admin could not initialize. Check FIREBASE_PROJECT_ID and server credentials."
-                ) from error
-
-        if app.project_id and app.project_id != project_id:
-            raise RuntimeError(
-                "The Firebase Admin credentials do not match FIREBASE_PROJECT_ID."
-            )
-
-    return firebase_admin, auth
-
-
-def _firebase_client_config():
-    project_id = os.environ.get("FIREBASE_PROJECT_ID", "").strip()
-    return {
-        "apiKey": os.environ.get("FIREBASE_API_KEY", "").strip(),
-        "authDomain": os.environ.get(
-            "FIREBASE_AUTH_DOMAIN", f"{project_id}.firebaseapp.com" if project_id else ""
-        ).strip(),
-        "projectId": project_id,
-        "appId": os.environ.get("FIREBASE_APP_ID", "").strip(),
-    }
+# Sign-in has been removed: the dashboard serves one local user.
+LOCAL_USER_ID = "local-user"
 
 
 _WATCHLIST_SCHEMA = """
@@ -188,197 +113,6 @@ def _update_watchlist(uid, action, crop, mandi):
         raise RuntimeError("The saved market watchlist could not be updated.") from error
     return _watchlist_rows(uid)
 
-
-def login_html(server_error=""):
-    config = json.dumps(_firebase_client_config()).replace("<", "\\u003c")
-    error = json.dumps(server_error).replace("<", "\\u003c")
-    return _LOGIN_PAGE.replace("__FIREBASE_CONFIG__", config).replace(
-        "__SERVER_AUTH_ERROR__", error
-    )
-
-
-_LOGIN_PAGE = r"""<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sign in | AgriArbitrage</title>
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
-      background: linear-gradient(135deg, #edf5ee, #dcebdd); color: #1a2e22;
-      font: 15px "Segoe UI", Arial, sans-serif; }
-    .card { width: min(100%, 470px); padding: 32px; border-radius: 18px; background: #fff;
-      box-shadow: 0 12px 40px rgba(20, 60, 30, .14); }
-    h1 { margin: 0 0 8px; color: #1b6b3a; font-size: 26px; }
-    .intro, .help { color: #627568; line-height: 1.5; }
-    .intro { margin: 0 0 24px; }
-    .field { display: grid; gap: 7px; margin: 14px 0; font-weight: 600; }
-    input { width: 100%; padding: 12px; border: 1px solid #cbd9ce; border-radius: 8px;
-      font: inherit; }
-    button { width: 100%; margin-top: 10px; padding: 12px 14px; border: 0; border-radius: 8px;
-      background: #1b6b3a; color: white; font: inherit; font-weight: 700; cursor: pointer; }
-    button.secondary { background: #fff; color: #1b6b3a; border: 1px solid #1b6b3a; }
-    button:disabled { opacity: .55; cursor: not-allowed; }
-    .divider { display: flex; align-items: center; gap: 12px; margin: 20px 0;
-      color: #829087; font-size: 13px; }
-    .divider::before, .divider::after { content: ""; height: 1px; flex: 1; background: #e1e9e3; }
-    .help { margin: 18px 0 0; font-size: 12px; }
-    #login-status { display: none; margin-top: 16px; padding: 11px 12px; border-radius: 8px;
-      background: #edf5ee; color: #1a5730; line-height: 1.45; overflow-wrap: anywhere; }
-    #login-status.error { display: block; background: #fff0ee; color: #a5281b; }
-    #login-status.visible { display: block; }
-    #recaptcha-container { margin-top: 12px; overflow-x: auto; }
-    #otp-section[hidden] { display: none; }
-    @media (max-width: 520px) { .card { padding: 24px 20px; } }
-  </style>
-</head>
-<body>
-  <main class="card">
-    <h1>🌾 AgriArbitrage</h1>
-    <p class="intro">Sign in to view your crop-market dashboard.</p>
-    <button id="google-button" class="secondary" type="button">Continue with Google</button>
-    <div class="divider">or use email</div>
-    <form id="email-form">
-      <label class="field">Email
-        <input id="email" type="email" autocomplete="email" required>
-      </label>
-      <label class="field">Password
-        <input id="password" type="password" autocomplete="current-password" minlength="6" required>
-      </label>
-      <button id="email-signin" type="submit">Sign in with email</button>
-      <button id="email-signup" class="secondary" type="button">Create an account</button>
-    </form>
-    <div class="divider">or verify your phone</div>
-    <label class="field">Phone number (include country code)
-      <input id="phone" type="tel" autocomplete="tel" placeholder="+14155552671">
-    </label>
-    <div id="recaptcha-container"></div>
-    <button id="send-code" class="secondary" type="button">Send verification code</button>
-    <div id="otp-section" hidden>
-      <label class="field">Verification code
-        <input id="otp-code" type="text" inputmode="numeric" autocomplete="one-time-code">
-      </label>
-      <button id="verify-code" type="button">Verify and sign in</button>
-    </div>
-    <div id="login-status" role="status" aria-live="polite"></div>
-    <p class="help">Phone sign-in may create your account the first time you verify your number.
-      Google and phone sign-in are provided by Firebase Authentication.</p>
-  </main>
-  <script type="module">
-    const config = __FIREBASE_CONFIG__;
-    const serverError = __SERVER_AUTH_ERROR__;
-    const status = document.getElementById('login-status');
-    function showStatus(message, isError = false) {
-      status.textContent = message;
-      status.className = isError ? 'error' : 'visible';
-    }
-    if (serverError) showStatus(serverError, true);
-
-    if (!config.apiKey || !config.authDomain || !config.projectId || !config.appId) {
-      showStatus('Firebase web settings are missing. Add FIREBASE_API_KEY, FIREBASE_AUTH_DOMAIN, FIREBASE_PROJECT_ID, and FIREBASE_APP_ID to .env, then restart.', true);
-      document.querySelectorAll('button').forEach(button => button.disabled = true);
-    } else {
-      try {
-        const appSdk = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');
-        const authSdk = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js');
-        const app = appSdk.initializeApp(config);
-        const auth = authSdk.getAuth(app);
-        if (new URLSearchParams(location.search).get('signed_out') === '1') {
-          await authSdk.signOut(auth);
-          history.replaceState(null, '', '/login');
-          showStatus('You have been signed out.', false);
-        }
-        const googleProvider = new authSdk.GoogleAuthProvider();
-        let recaptchaVerifier = null;
-        let confirmation = null;
-
-        async function createDashboardSession(user) {
-          const idToken = await user.getIdToken(true);
-          const response = await fetch('/api/session', {
-            method: 'POST',
-            headers: { 'Authorization': `Bearer ${idToken}` }
-          });
-          if (!response.ok) {
-            const result = await response.json().catch(() => ({}));
-            throw new Error(result.error || 'Could not start a dashboard session.');
-          }
-          location.replace('/');
-        }
-
-        document.getElementById('google-button').addEventListener('click', async () => {
-          try {
-            const result = await authSdk.signInWithPopup(auth, googleProvider);
-            await createDashboardSession(result.user);
-          } catch (error) {
-            showStatus(error.message || 'Google sign-in failed.', true);
-          }
-        });
-
-        document.getElementById('email-form').addEventListener('submit', async event => {
-          event.preventDefault();
-          try {
-            const result = await authSdk.signInWithEmailAndPassword(
-              auth, document.getElementById('email').value.trim(),
-              document.getElementById('password').value
-            );
-            await createDashboardSession(result.user);
-          } catch (error) {
-            showStatus(error.message || 'Email sign-in failed.', true);
-          }
-        });
-
-        document.getElementById('email-signup').addEventListener('click', async () => {
-          try {
-            const result = await authSdk.createUserWithEmailAndPassword(
-              auth, document.getElementById('email').value.trim(),
-              document.getElementById('password').value
-            );
-            await createDashboardSession(result.user);
-          } catch (error) {
-            showStatus(error.message || 'Account creation failed.', true);
-          }
-        });
-
-        document.getElementById('send-code').addEventListener('click', async () => {
-          try {
-            const phone = document.getElementById('phone').value.trim();
-            if (!phone) throw new Error('Enter a phone number with its country code.');
-            if (!recaptchaVerifier) {
-              recaptchaVerifier = new authSdk.RecaptchaVerifier(
-                auth, 'recaptcha-container', { size: 'normal' }
-              );
-            }
-            confirmation = await authSdk.signInWithPhoneNumber(auth, phone, recaptchaVerifier);
-            document.getElementById('otp-section').hidden = false;
-            showStatus('Verification code sent. Check your phone.');
-          } catch (error) {
-            if (recaptchaVerifier) {
-              await recaptchaVerifier.clear();
-              recaptchaVerifier = null;
-            }
-            showStatus(error.message || 'Could not send the verification code.', true);
-          }
-        });
-
-        document.getElementById('verify-code').addEventListener('click', async () => {
-          try {
-            if (!confirmation) throw new Error('Request a verification code first.');
-            const result = await confirmation.confirm(
-              document.getElementById('otp-code').value.trim()
-            );
-            await createDashboardSession(result.user);
-          } catch (error) {
-            showStatus(error.message || 'Phone verification failed.', true);
-          }
-        });
-      } catch (error) {
-        showStatus(`Firebase sign-in could not load: ${error.message || error}`, true);
-      }
-    }
-  </script>
-</body>
-</html>"""
 
 # ── Lazy-load chat engine (safe if groq not installed yet) ───────────────────
 try:
@@ -475,11 +209,6 @@ def page_html():
       color: white; padding: 6px 14px; border-radius: 20px; cursor: pointer; font-size: 13px;
     }
     .theme-btn:hover { background: rgba(255,255,255,.25); }
-    .logout-btn {
-      background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.3);
-      color: white; padding: 6px 14px; border-radius: 20px; cursor: pointer; font-size: 13px;
-    }
-
     main { max-width: 1400px; margin: auto; padding: 20px; }
 
     /* KPI Cards */
@@ -529,8 +258,6 @@ def page_html():
     .recommendation-stat label { display: block; color: var(--muted); font-size: 11px; text-transform: uppercase; font-weight: 600; margin-bottom: 5px; }
     .recommendation-stat strong { font-size: 17px; color: var(--green2); }
     .recommendation-stat input { width: 100%; max-width: 130px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); }
-    .price-outlook-card { margin-bottom: 16px; }
-    .price-outlook-card canvas { height: 260px; max-height: none; }
     .recommendation-details-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; margin-bottom: 18px; }
     .recommendation-detail { min-width: 0; border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
     .recommendation-detail h3 { font-size: 15px; margin-bottom: 10px; }
@@ -623,7 +350,6 @@ def page_html():
       <p data-i18n="dashboardSubtitle">Real Indian mandi price forecasting & profit optimization | v2.0</p>
     </div>
     <div class="header-right">
-      <span class="refresh-badge" id="refresh-timer">Auto-refresh in 60s</span>
       <label for="language-select" data-i18n="languageLabel">Language</label>
       <select id="language-select" class="language-select" aria-label="Language">
         <option value="en">English</option>
@@ -634,11 +360,19 @@ def page_html():
         <option value="ta">தமிழ்</option>
       </select>
       <button id="theme-button" class="theme-btn" onclick="toggleTheme()" data-i18n="darkMode">🌙 Dark Mode</button>
-      <button class="logout-btn" onclick="logoutDashboard()">Sign out</button>
     </div>
   </header>
 
   <main>
+    <!-- Mandi Advisor pages (advisor_routes.py) -->
+    <nav class="module-nav" aria-label="Farmer tools">
+      <a class="module-pill" href="/sell">🚚 Where &amp; when to sell</a>
+      <a class="module-pill" href="/store">🏬 Store or sell</a>
+      <a class="module-pill" href="/pool">🤝 Share a truck</a>
+      <a class="module-pill" href="/map">🗺️ India markets</a>
+      <a class="module-pill" href="/sow">🌱 What to sow</a>
+    </nav>
+
     <!-- Data Source & Last Updated Strip -->
     <div class="status-strip">
       <div>
@@ -771,11 +505,6 @@ def page_html():
       <h2 data-i18n="navRecommendation">3. Best Mandi Recommendation</h2>
       <div id="recommendation-summary" class="recommendation-overview" aria-live="polite">
         <p style="color:var(--muted);">Loading recommendation…</p>
-      </div>
-      <div class="chart-card price-outlook-card">
-        <h3>Price outlook</h3>
-        <canvas id="chart-price-outlook" aria-label="Recent mandi prices and three-day forecast"></canvas>
-        <p id="price-outlook-note" class="recommendation-note">Forecast values are model outputs, not guaranteed prices.</p>
       </div>
       <div class="recommendation-details-grid">
         <div class="recommendation-detail">
@@ -920,16 +649,6 @@ def page_html():
     const isDark = html.getAttribute('data-theme') === 'dark';
     html.setAttribute('data-theme', isDark ? 'light' : 'dark');
     document.getElementById('theme-button').textContent = tr(isDark ? 'darkMode' : 'lightMode');
-  }
-
-  async function logoutDashboard() {
-    try {
-      const response = await fetch('/api/logout', {method: 'POST'});
-      if (!response.ok) throw new Error('Sign out failed. Please try again.');
-      location.replace('/login?signed_out=1');
-    } catch (error) {
-      alert(error.message || 'Sign out failed. Please try again.');
-    }
   }
 
   // ── Helpers ─────────────────────────────────────────────────────────────────
@@ -1169,7 +888,6 @@ def page_html():
     document.title = tr('dashboardTitle').replace(/^🌾\s*/, '');
     const theme = document.documentElement.getAttribute('data-theme') === 'dark';
     document.getElementById('theme-button').textContent = tr(theme ? 'lightMode' : 'darkMode');
-    document.getElementById('refresh-timer').textContent = tr('refreshCountdown').replace('{seconds}', '60');
     document.getElementById('language-select').value = selectedLanguage;
     document.getElementById('language-select').setAttribute('aria-label', tr('languageLabel'));
     document.getElementById('data-source-badge').textContent =
@@ -1315,102 +1033,6 @@ def page_html():
     });
   }
 
-  function buildPriceOutlook(route, history) {
-    destroyChart('priceOutlook');
-    const note = document.getElementById('price-outlook-note');
-    const buyHistory = history.buy || [];
-    const sellHistory = history.sell || [];
-    if (!buyHistory.length && !sellHistory.length) {
-      note.textContent = 'No historical prices are available for this crop and route.';
-      return;
-    }
-
-    const buyComparison = allComparisonRows.find(r => r.crop === route.crop && r.mandi === route.buy_at);
-    const sellComparison = allComparisonRows.find(r => r.crop === route.crop && r.mandi === route.sell_at);
-    const buyDates = buyHistory.map(r => r.date);
-    const sellDates = sellHistory.map(r => r.date);
-    const latestBuyDate = buyDates[buyDates.length - 1] || '';
-    const latestSellDate = sellDates[sellDates.length - 1] || '';
-    const forecastDate = date => {
-      if (!date) return '';
-      const value = new Date(`${date}T00:00:00Z`);
-      value.setUTCDate(value.getUTCDate() + 3);
-      return value.toISOString().slice(0, 10);
-    };
-    const buyForecastDate = forecastDate(latestBuyDate);
-    const sellForecastDate = forecastDate(latestSellDate);
-    const labels = [...new Set([
-      ...buyDates, ...sellDates, buyForecastDate, sellForecastDate
-    ].filter(Boolean))].sort();
-    const pricesByDate = rows => Object.fromEntries(rows.map(r => [r.date, Number(r.price)]));
-    const buyPrices = pricesByDate(buyHistory);
-    const sellPrices = pricesByDate(sellHistory);
-    const ctx = document.getElementById('chart-price-outlook').getContext('2d');
-    charts.priceOutlook = new Chart(ctx, {
-      type: 'line',
-      data: {
-        labels,
-        datasets: [
-          {
-            label: `${route.buy_at} history`,
-            data: labels.map(date => buyPrices[date] ?? null),
-            borderColor: '#1565c0',
-            backgroundColor: '#1565c0',
-            pointRadius: 1,
-            borderWidth: 2,
-            tension: 0.2,
-          },
-          {
-            label: `${route.sell_at} history`,
-            data: labels.map(date => sellPrices[date] ?? null),
-            borderColor: '#e64a19',
-            backgroundColor: '#e64a19',
-            pointRadius: 1,
-            borderWidth: 2,
-            tension: 0.2,
-          },
-          {
-            label: `${route.buy_at} 3-day forecast`,
-            data: labels.map(date => date === latestBuyDate
-              ? Number(buyComparison && buyComparison.current_price)
-              : date === buyForecastDate ? Number(buyComparison && buyComparison.forecast_price) : null),
-            borderColor: '#1565c0',
-            pointRadius: 3,
-            borderWidth: 2,
-            borderDash: [6, 4],
-            spanGaps: true,
-          },
-          {
-            label: `${route.sell_at} 3-day forecast`,
-            data: labels.map(date => date === latestSellDate
-              ? Number(sellComparison && sellComparison.current_price)
-              : date === sellForecastDate ? Number(route.forecast_price) : null),
-            borderColor: '#e64a19',
-            pointRadius: 3,
-            borderWidth: 2,
-            borderDash: [6, 4],
-            spanGaps: true,
-          },
-        ],
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        interaction: { mode: 'index', intersect: false },
-        plugins: { legend: { labels: { color: 'var(--text)' } } },
-        scales: {
-          x: { ticks: { color: 'var(--muted)', maxTicksLimit: 8 }, grid: { color: 'var(--border)' } },
-          y: {
-            ticks: { color: 'var(--muted)', callback: value => `Rs ${Number(value).toLocaleString('en-IN')}` },
-            grid: { color: 'var(--border)' },
-            title: { display: true, text: 'Price (Rs/quintal)', color: 'var(--muted)' },
-          },
-        },
-      },
-    });
-    note.textContent = 'Recent observed prices are solid lines; dashed lines connect the latest observation to the model’s three-day forecast. No probability range is implied.';
-  }
-
   // ── Graphs grid ─────────────────────────────────────────────────────────────
   const GRAPH_FILES = [
     ['graph_actual_vs_predicted.png',    'graphActual'],
@@ -1472,7 +1094,6 @@ def page_html():
   let allModelRows = [], allComparisonRows = [], allRecRows = [], allBestTimeRows = [], allProfitRows = [];
   let selectedRecommendation = null;
   let selectedRouteRows = [];
-  let outlookRequestId = 0;
 
   function formatMoney(value) {
     const amount = Number(value);
@@ -1600,35 +1221,12 @@ def page_html():
         `<p style="color:var(--muted);">${esc(tr('noData'))}</p>`;
       document.getElementById('nearby-mandi-comparison').innerHTML = '';
       document.getElementById('money-breakdown').innerHTML = '';
-      destroyChart('priceOutlook');
-      document.getElementById('price-outlook-note').textContent = 'No recommendation is available for the selected filters.';
       return;
     }
 
     selectedRouteRows = allRecRows.filter(row =>
       row.crop === selectedRecommendation.crop && row.buy_at === selectedRecommendation.buy_at);
     refreshRecommendationCards();
-
-    const requestId = ++outlookRequestId;
-    const query = new URLSearchParams({
-      crop: selectedRecommendation.crop,
-      buy: selectedRecommendation.buy_at,
-      sell: selectedRecommendation.sell_at,
-    });
-    fetch(`/api/price-history?${query}`)
-      .then(response => {
-        if (!response.ok) throw new Error(`Price history request failed (${response.status})`);
-        return response.json();
-      })
-      .then(history => {
-        if (requestId === outlookRequestId) buildPriceOutlook(selectedRecommendation, history);
-      })
-      .catch(error => {
-        if (requestId !== outlookRequestId) return;
-        destroyChart('priceOutlook');
-        document.getElementById('price-outlook-note').textContent = 'Price outlook could not be loaded.';
-        console.error(error);
-      });
   }
 
   function filterRowsBySelection(rows, cropCol='crop', mandiCols=['mandi','buy_at','sell_at','best_sell_mandi']) {
@@ -2240,23 +1838,6 @@ def page_html():
     }
   }
 
-  // ── Auto-refresh: skip if chat is open (preserves conversation) ─────────────
-  const _origCountdown = 60;
-  let _cd = _origCountdown;
-  const _timer = setInterval(() => {
-    _cd--;
-    const el = document.getElementById('refresh-timer');
-    if (el) el.textContent = tr('refreshCountdown').replace('{seconds}', _cd);
-    if (_cd <= 0) {
-      if (!chatOpen) {
-        location.reload();
-      } else {
-        // Chat is open: silently reload data in background, don't disrupt chat
-        _cd = _origCountdown;
-        loadAll();   // defined in the main script above
-      }
-    }
-  }, 1000);
   </script>
 </body>
 </html>"""
@@ -2272,75 +1853,20 @@ class DashboardHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    def _session_claims(self):
-        cookie = SimpleCookie()
-        try:
-            cookie.load(self.headers.get("Cookie", ""))
-        except CookieError:
-            return None
-        session_cookie = cookie.get(_SESSION_COOKIE_NAME)
-        if session_cookie is None or not session_cookie.value:
-            return None
-
-        firebase_admin, auth = _firebase_admin_modules()
-        try:
-            return auth.verify_session_cookie(session_cookie.value, check_revoked=True)
-        except auth.InvalidSessionCookieError:
-            return None
-        except firebase_admin.exceptions.FirebaseError as error:
-            raise RuntimeError("Firebase could not validate the session. Please try again.") from error
-
-    def _require_authenticated(self):
-        try:
-            claims = self._session_claims()
-        except RuntimeError as error:
-            self.send_json({"error": str(error)}, status=503)
-            return False
-        if claims is None:
-            self.send_json({"error": "Sign in to access this resource."}, status=401)
-            return False
-        uid = claims.get("uid")
-        if not isinstance(uid, str) or not uid:
-            self.send_json({"error": "The Firebase session does not include a user identity."}, status=401)
-            return False
-        self.authenticated_uid = uid
-        return True
-
     def _origin_matches_host(self):
         origin = self.headers.get("Origin", "")
         host = self.headers.get("Host", "")
         return not origin or urlparse(origin).netloc.casefold() == host.casefold()
 
-    def _secure_cookie(self):
-        return (
-            self.headers.get("Origin", "").lower().startswith("https://")
-            or self.headers.get("X-Forwarded-Proto", "").lower() == "https"
-        )
-
     def do_HEAD(self):
         parsed = urlparse(self.path)
         path = unquote(parsed.path)
 
-        if path in ("/", "/login"):
-            try:
-                claims = self._session_claims()
-            except RuntimeError:
-                claims = None
-            body = (page_html() if path == "/" and claims else login_html()).encode("utf-8")
+        if path == "/":
+            body = page_html().encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))
-            self.end_headers()
-            return
-
-        try:
-            claims = self._session_claims()
-        except RuntimeError:
-            self.send_response(503)
-            self.end_headers()
-            return
-        if claims is None:
-            self.send_response(401)
             self.end_headers()
             return
 
@@ -2362,11 +1888,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
         path   = unquote(parsed.path)
 
         if path == "/":
-            try:
-                claims = self._session_claims()
-                body = (page_html() if claims else login_html()).encode("utf-8")
-            except RuntimeError as error:
-                body = login_html(str(error)).encode("utf-8")
+            body = page_html().encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))
@@ -2375,22 +1897,13 @@ class DashboardHandler(BaseHTTPRequestHandler):
             self.wfile.write(body)
             return
 
-        if path == "/login":
-            body = login_html().encode("utf-8")
-            self.send_response(200)
-            self.send_header("Content-Type", "text/html; charset=utf-8")
-            self.send_header("Content-Length", str(len(body)))
-            self.send_header("Cache-Control", "no-store")
-            self.end_headers()
-            self.wfile.write(body)
-            return
-
-        if not self._require_authenticated():
+        if advisor_routes.handles(path):
+            advisor_routes.dispatch(self, "GET", parsed, path)
             return
 
         if path == "/api/watchlist":
             try:
-                self.send_json({"items": _watchlist_rows(self.authenticated_uid)})
+                self.send_json({"items": _watchlist_rows(LOCAL_USER_ID)})
             except RuntimeError as error:
                 self.send_json({"error": str(error)}, status=503)
             return
@@ -2402,41 +1915,6 @@ class DashboardHandler(BaseHTTPRequestHandler):
 
         if path == "/api/live-prices":
             self.send_json(_live_price_payload())
-            return
-
-        if path == "/api/price-history":
-            query = parse_qs(parsed.query)
-            crop = query.get("crop", [""])[0]
-            buy_mandi = query.get("buy", [""])[0]
-            sell_mandi = query.get("sell", [""])[0]
-            histories = {"buy": [], "sell": []}
-            dataset = RESULTS_DIR / "dataset_used.csv"
-            if not dataset.exists():
-                dataset = DATA_DIR / "processed" / "prices_all.csv"
-            if not dataset.exists():
-                dataset = DATA_DIR / "mandi_prices.csv"
-
-            if crop and buy_mandi and sell_mandi and dataset.is_file():
-                mandi_keys = {buy_mandi: "buy", sell_mandi: "sell"}
-                with dataset.open("r", encoding="utf-8", newline="") as source:
-                    for row in csv.DictReader(source):
-                        if row.get("crop") != crop or row.get("mandi") not in mandi_keys:
-                            continue
-                        try:
-                            price = float(row.get("price", ""))
-                        except (TypeError, ValueError):
-                            continue
-                        histories[mandi_keys[row["mandi"]]].append({
-                            "date": row.get("date", ""),
-                            "price": price,
-                        })
-
-            for key in histories:
-                histories[key] = sorted(
-                    (row for row in histories[key] if row["date"]),
-                    key=lambda row: row["date"],
-                )[-45:]
-            self.send_json(histories)
             return
 
         if path == "/api/files":
@@ -2544,70 +2022,8 @@ class DashboardHandler(BaseHTTPRequestHandler):
         parsed = urlparse(self.path)
         path   = unquote(parsed.path)
 
-        if path == "/api/session":
-            if not self._origin_matches_host():
-                self.send_json({"error": "Cross-origin sign-in requests are not allowed."}, status=403)
-                return
-
-            authorization = self.headers.get("Authorization", "")
-            scheme, separator, id_token = authorization.partition(" ")
-            if not separator or scheme.casefold() != "bearer" or not id_token.strip():
-                self.send_json({"error": "A Firebase sign-in token is required."}, status=401)
-                return
-
-            try:
-                firebase_admin, auth = _firebase_admin_modules()
-            except RuntimeError as error:
-                self.send_json({"error": str(error)}, status=503)
-                return
-
-            try:
-                auth.verify_id_token(id_token.strip(), check_revoked=True)
-                session_cookie = auth.create_session_cookie(
-                    id_token.strip(), expires_in=_SESSION_DURATION
-                )
-            except auth.InvalidIdTokenError:
-                self.send_json({"error": "Firebase sign-in token is invalid or expired."}, status=401)
-                return
-            except firebase_admin.exceptions.FirebaseError as error:
-                logging.error("Firebase session creation failed: %s", error)
-                self.send_json(
-                    {"error": "Firebase could not create a session. Check the server credentials and try again."},
-                    status=503,
-                )
-                return
-
-            cookie_header = (
-                f"{_SESSION_COOKIE_NAME}={session_cookie}; Path=/; Max-Age={int(_SESSION_DURATION.total_seconds())}; "
-                "HttpOnly; SameSite=Strict"
-            )
-            if self._secure_cookie():
-                cookie_header += "; Secure"
-            self.send_response(204)
-            self.send_header("Set-Cookie", cookie_header)
-            self.send_header("Cache-Control", "no-store")
-            self.send_header("Content-Length", "0")
-            self.end_headers()
-            return
-
-        if path == "/api/logout":
-            if not self._origin_matches_host():
-                self.send_json({"error": "Cross-origin sign-out requests are not allowed."}, status=403)
-                return
-            cookie_header = (
-                f"{_SESSION_COOKIE_NAME}=; Path=/; Max-Age=0; "
-                "HttpOnly; SameSite=Strict"
-            )
-            if self._secure_cookie():
-                cookie_header += "; Secure"
-            self.send_response(204)
-            self.send_header("Set-Cookie", cookie_header)
-            self.send_header("Cache-Control", "no-store")
-            self.send_header("Content-Length", "0")
-            self.end_headers()
-            return
-
-        if not self._require_authenticated():
+        if advisor_routes.handles(path):
+            advisor_routes.dispatch(self, "POST", parsed, path)
             return
 
         if path == "/api/watchlist":
@@ -2643,7 +2059,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
                 return
             try:
                 items = _update_watchlist(
-                    self.authenticated_uid, action, crop.strip(), mandi.strip()
+                    LOCAL_USER_ID, action, crop.strip(), mandi.strip()
                 )
             except ValueError as error:
                 self.send_json({"error": str(error)}, status=400)
@@ -2723,6 +2139,14 @@ class DashboardHandler(BaseHTTPRequestHandler):
 
         self.send_error(405, "Method Not Allowed")
 
+    def do_DELETE(self):
+        parsed = urlparse(self.path)
+        path = unquote(parsed.path)
+        if advisor_routes.handles(path):
+            advisor_routes.dispatch(self, "DELETE", parsed, path)
+            return
+        self.send_error(405, "Method Not Allowed")
+
     def log_message(self, fmt, *args):
         return
 
@@ -2730,6 +2154,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     port = 8000
     server = ThreadingHTTPServer(("127.0.0.1", port), DashboardHandler)
+    advisor_routes.start_background_warmup()
     print(f"🌾 AgriArbitrage Dashboard v2.0 → http://localhost:{port}")
     try:
         server.serve_forever()
